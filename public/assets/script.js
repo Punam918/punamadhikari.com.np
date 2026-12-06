@@ -48,6 +48,8 @@ function initCustomCursor() {
 
 initCustomCursor();
 
+const newsletterRepository = "https://github.com/Punam918/MCP_Newsletter_Studio";
+
 const editions = {
   en: {
     ui: {
@@ -59,7 +61,6 @@ const editions = {
       previous: "Previous",
       next: "Next page",
       page: "Page",
-      footer: "Research-minded. Engineering-driven.",
       language: "Language",
       chapters: "Chapters",
       copy: "Copy email",
@@ -78,7 +79,7 @@ const editions = {
       portrait: "Portrait of Punam Adhikari",
       blog: "Blog",
       blogCollection: "Project notes",
-      blogIntro: "Four detailed build stories spanning language-model training, research RAG, human-guided coding agents, and governed data-to-RAG systems.",
+      blogIntro: "How I built an MCP newsletter workflow, a source-grounded RAG app, an AI debugging tool, and a data platform with quality checks.",
       readArticle: "Read article",
       backToBlogs: "All posts",
       closeBlog: "Close blog",
@@ -109,68 +110,59 @@ const editions = {
       "Abacus Insights",
       "Danson Solutions",
       "Education",
-      "AI/ML · LLM & RAG I",
-      "AI/ML · LLM & RAG II",
-      "Data Engineering I",
-      "Data Engineering II",
+      "MCP Newsletter Studio",
+      "RAG & AI Agents",
+      "Applied AI & Data Platforms",
+      "Azure Data Pipelines & Power BI",
       "Expertise",
       "Contact",
     ],
     about: {
-      role: "AI/ML & Data Engineer",
-      eyebrow: "01 / A PERSONAL INTRODUCTION",
-      title: "AI research, engineered for production.",
-      lead: "I’m Punam, an AI engineer focused on building reliable machine learning systems—from model development to production deployment.",
+      role: "AI Engineer",
+      title: "Applied AI and data engineering",
+      lead: "I build AI agents, LLM applications, and data pipelines that automate tasks such as document search, code migration, and newsletter production.",
       body: [
-        "My background in Computer Engineering spans speech recognition, large language model fine-tuning, computer vision, and data platforms.",
-        "I work across the full engineering lifecycle: designing experiments, evaluating models, building scalable pipelines and APIs, and optimizing systems for production.",
+        "At NSDevil, I built AI workflows for Korean speech, essay assessment, and multimodal search. At Abacus Insights, I built healthcare ETL pipelines and automated PDF data extraction.",
+        "I’m pursuing an M.Sc. in Data Science at TU Dortmund University.",
       ],
       strengths: [
-        ["Applied AI", "LLMs, RAG & multimodal systems"],
-        ["ML Engineering", "Evaluation, APIs & deployment"],
-        ["Data Systems", "ETL, Spark & cloud pipelines"],
-        ["Computer Vision", "Detection & deep learning"],
+        ["AI agents & automation", "MCP, tool integration & human review"],
+        ["Applied AI", "RAG, LLM evaluation & speech AI"],
+        ["Data engineering", "ETL, PySpark, cloud pipelines & Power BI"],
+        ["Deployment & operations", "FastAPI, Docker, GPU deployment & CI/CD"],
       ],
-      metrics: [
-        "Word error rate achieved in Korean ASR fine-tuning",
-        "Accuracy achieved by a custom CNN for brain tumor classification",
-      ],
-      caption: "AI research meets engineering",
-      current: "AI Research Engineer",
     },
     experience: {
-      title: "Professional experience at NSDevil.",
-      intro:
-        "AI Research Engineer at NSDevil, working on-site in Lalitpur, Nepal.",
-      note: "Lalitpur, Nepal · On-site · Oct 2025–Nov 2026",
-      heading: "AI Research Engineer",
-      company: "NSDevil · Lalitpur, Nepal · On-site",
+      role: "AI Engineer",
+      location: "Lalitpur, Nepal · On-site",
       period: "Oct 2025 – Nov 2026",
-      summary:
-        "I develop and productionize AI systems across language, assessment, retrieval, and model deployment, taking work from experimentation through evaluation and delivery.",
       highlights: [
         [
-          "Korean speech recognition",
-          "Fine-tuned Whisper, NeMo, and Conformer-based speech-to-text models for Korean datasets, achieving under 10% word error rate (WER).",
+          "Automated essay assessment",
+          "Built a microservice-based workflow that scored Korean essays against rubrics with LLMs and returned structured, explainable feedback.",
         ],
         [
-          "Korean speech synthesis",
-          "Developed Korean text-to-speech systems with ESPnet, integrating model inference and evaluation into the speech-AI workflow.",
+          "Multimodal search and deployment",
+          "Deployed multimodal RAG and Transformer models to remote GPUs with CI/CD. Optimized indexing and caching for faster retrieval.",
         ],
         [
-          "Explainable assessment",
-          "Built a microservice-based Korean essay-scoring system using LLM rubric evaluation to produce structured and explainable feedback.",
+          "Korean speech systems",
+          "Fine-tuned Whisper, NeMo, and Conformer-based models to under 10% word error rate and built Korean text-to-speech with ESPnet.",
         ],
         [
-          "LLM fine-tuning",
-          "Fine-tuned HyperCLOVAX 3B and 14B models with supervised fine-tuning (SFT), DPO, LoRA, and QLoRA across academic domains.",
-        ],
-        [
-          "Multimodal RAG and deployment",
-          "Designed and deployed a production-grade multimodal RAG system and transformer models on remote GPU infrastructure using CI/CD pipelines.",
+          "Domain adaptation",
+          "Adapted HyperCLOVAX 3B and 14B models for academic domains with supervised fine-tuning, DPO, LoRA, and QLoRA.",
         ],
       ],
-      jobs: [],
+    },
+    projects: {
+      intro: "AI applications and data pipelines for editorial production, developer workflows, document search, and reporting.",
+      interests: [
+        ["AI agents & automation", "MCP integrations, review workflows, and repeatable LLM tasks."],
+        ["LLM applications & RAG", "Hybrid retrieval, source citations, and model evaluation."],
+        ["Data engineering", "Cloud ETL, data quality checks, lakehouse releases, and Power BI."],
+        ["Deployment & operations", "APIs, containers, CI/CD, and observability."],
+      ],
     },
     education: {
       title: "A foundation for lifelong learning.",
@@ -190,8 +182,31 @@ const editions = {
         "Intermediate & Advanced",
       ],
     },
-    blogs: [
-      {
+    blogs: {
+      "mcp-newsletter-studio": {
+        title: "MCP Newsletter Studio",
+        category: "PROJECT NOTE / WORKFLOW AUTOMATION",
+        intro: "A local-first editorial workflow that uses MCP and LLMs to turn a week of AI news into a source-linked newsletter and reviewable email.",
+        note: "MCP integrations · Editorial approval",
+        lead: "The studio replaces a recurring manual workflow: gathering updates, checking sources, writing a draft, and formatting the email. Each stage saves its outputs so an editor can review the evidence and resume email design using the saved draft.",
+        sections: [
+          [
+            "Collect and normalize the evidence",
+            "A FastAPI MCP host connects to read-only Google Drive, Gmail, and Calendar tools for editorial context. It then gathers public evidence concurrently from services including web search, arXiv, and GitHub, normalizing the results and assigning stable source IDs.",
+          ],
+          [
+            "Build the draft in stages",
+            "Ollama and hosted model adapters generate structured sections that the application validates and assembles. Application code attaches the saved source links, and the resulting Markdown serves as the input for email design.",
+          ],
+          [
+            "Validate the email and review the edition",
+            "The application checks citations, content preservation, and email HTML. The review dashboard shows research sources, validation results, and responsive previews alongside HTML, text, and EML exports.",
+          ],
+        ],
+        takeaway: "The editor can inspect the evidence, review the final email, and approve the exact files prepared for publication.",
+        tags: ["MCP", "FastAPI", "Ollama", "SQLite", "Docker"],
+      },
+      llm120: {
         title: "Building a language model on one laptop GPU",
         category: "THE BUILD LOG / LLM120",
         intro:
@@ -264,7 +279,7 @@ const editions = {
           "The lesson: on limited hardware, careful systems engineering matters as much as model architecture.",
         tags: ["PyTorch", "Tokenizer", "Pretraining", "SFT", "DPO", "RLHF"],
       },
-      {
+      citemind: {
         title: "Engineering RAG that shows its evidence",
         category: "THE BUILD LOG / CITEMIND",
         intro:
@@ -337,7 +352,7 @@ const editions = {
           "The lesson: trustworthy RAG is a chain of evidence, data, services, and observable decisions.",
         tags: ["RAG", "Qdrant", "LangGraph", "FastAPI", "Kubernetes", "Prometheus"],
       },
-      {
+      devpilot: {
         title: "Designing an AI debugger around human approval",
         category: "THE BUILD LOG / DEVPILOT",
         intro:
@@ -410,7 +425,7 @@ const editions = {
           "The lesson: capable agents become safer when authority is narrow and evidence is independently produced.",
         tags: ["Qwen", "MCP", "FastAPI", "Approvals", "Isolated tests", "OpenTelemetry"],
       },
-      {
+      veritylake: {
         title: "Publishing trustworthy data before answering with it",
         category: "THE BUILD LOG / VERITYLAKE",
         intro:
@@ -483,7 +498,7 @@ const editions = {
           "The lesson: trustworthy RAG starts before retrieval—with versioned data, explicit gates, atomic publication, and evidence that survives every transformation.",
         tags: ["Airflow", "Delta Lake", "DuckDB", "MinIO", "Chroma", "Ollama", "FastAPI"],
       },
-    ],
+    },
     cases: [
       {
         title: "CiteMind-AI-RAGOps",
@@ -580,14 +595,14 @@ const editions = {
     skills: {
       title: "Depth in models. Breadth in systems.",
       intro:
-        "A practical toolkit for building, evaluating, and operating AI applications across the full delivery cycle.",
-      note: "Speech AI · LLMs · RAGOps · Data engineering",
+        "I build AI agents and LLM applications and develop the data pipelines, evaluation, and deployment workflows they need.",
+      note: "Applied AI · Agent automation · Data engineering",
       heading: "Technical expertise",
       groups: [
-        "AI & model development",
-        "Language & retrieval",
+        "AI agents & LLM applications",
+        "Machine learning & speech AI",
         "Data engineering",
-        "Software & operations",
+        "APIs, deployment & operations",
       ],
       practice: "Engineering priorities",
       practiceBody:
@@ -596,7 +611,7 @@ const editions = {
     contact: {
       title: "Let’s build something meaningful.",
       intro:
-        "Open to conversations about AI engineering, research collaboration, and thoughtful technical challenges.",
+        "I’m open to AI Engineer roles focused on AI agent automation, LLM applications, and data engineering.",
       note: "Based in Witten, Germany",
       heading: "A conversation starts here.",
       body: "Working on speech, language, vision, or the systems around a model? I would be glad to hear what you are building.",
@@ -612,7 +627,6 @@ const editions = {
       previous: "Zurück",
       next: "Weiter",
       page: "Seite",
-      footer: "Forschung verstehen. Systeme entwickeln.",
       language: "Sprache",
       chapters: "Kapitel",
       copy: "E-Mail kopieren",
@@ -631,7 +645,7 @@ const editions = {
       portrait: "Porträt von Punam Adhikari",
       blog: "Blog",
       blogCollection: "Projektnotizen",
-      blogIntro: "Vier ausführliche Entwicklungsgeschichten über Modelltraining, vertrauenswürdige Suche, Coding-Agenten und kontrollierte Data-to-RAG-Systeme.",
+      blogIntro: "Einblicke in die Entwicklung einer MCP-Newsletter-Automatisierung, einer RAG-Anwendung mit Quellenbelegen, eines KI-Debuggers und einer Datenplattform mit Qualitätsprüfungen.",
       readArticle: "Artikel lesen",
       backToBlogs: "Alle Beiträge",
       closeBlog: "Blog schließen",
@@ -662,60 +676,58 @@ const editions = {
       "Abacus Insights",
       "Danson Solutions",
       "Ausbildung",
-      "AI/ML · LLM & RAG I",
-      "AI/ML · LLM & RAG II",
-      "Data Engineering I",
-      "Data Engineering II",
+      "MCP Newsletter Studio",
+      "RAG & KI-Agenten",
+      "Angewandte KI & Datenplattformen",
+      "Azure-Datenpipelines & Power BI",
       "Fachkenntnisse",
       "Kontakt",
     ],
     about: {
-      role: "AI/ML & Data Engineer",
-      eyebrow: "01 / EINE PERSÖNLICHE VORSTELLUNG",
-      title: "KI-Forschung, produktionsreif umgesetzt.",
-      lead: "Ich bin Punam, KI-Ingenieurin mit Fokus auf zuverlässige Machine-Learning-Systeme – von der Modellentwicklung bis zum produktiven Deployment.",
+      role: "KI-Ingenieurin",
+      title: "Angewandte KI und Data Engineering",
+      lead: "Ich entwickle KI-Agenten, LLM-Anwendungen und Datenpipelines, die Aufgaben wie Dokumentensuche, Code-Migration und Newsletter-Erstellung automatisieren.",
       body: [
-        "Mein Hintergrund im Computer Engineering umfasst Spracherkennung, Fine-Tuning großer Sprachmodelle, Computer Vision und Datenplattformen.",
-        "Ich arbeite über den gesamten Engineering-Lebenszyklus hinweg: von Experimentdesign und Modellevaluation bis zu skalierbaren Pipelines, APIs, Deployment und Performance-Optimierung.",
+        "Bei NSDevil entwickelte ich KI-Workflows für koreanische Sprachverarbeitung, Aufsatzbewertung und multimodale Suche. Bei Abacus Insights baute ich ETL-Pipelines für Gesundheitsdaten und automatisierte die Extraktion aus PDFs.",
+        "Ich studiere Data Science im Master an der TU Dortmund.",
       ],
       strengths: [
-        ["Angewandte KI", "LLMs, RAG & multimodale Systeme"],
-        ["ML Engineering", "Evaluation, APIs & Bereitstellung"],
-        ["Datensysteme", "ETL, Spark & Cloud-Pipelines"],
-        ["Computer Vision", "Erkennung & Deep Learning"],
+        ["KI-Agenten & Automatisierung", "MCP, Tool-Integration & manuelle Freigabe"],
+        ["Angewandte KI", "RAG, LLM-Evaluation & Sprach-KI"],
+        ["Data Engineering", "ETL, PySpark, Cloud-Pipelines & Power BI"],
+        ["Deployment & Betrieb", "FastAPI, Docker, GPU-Deployment & CI/CD"],
       ],
-      metrics: [
-        "Erreichte Wortfehlerrate beim Fine-Tuning koreanischer ASR-Modelle",
-        "Sprachen in der Sprachplattform LinguaVoice",
-      ],
-      caption: "KI-Forschung trifft Entwicklung",
-      current: "KI-Forschungsingenieurin",
     },
     experience: {
-      title: "Von der Forschung in die Praxis.",
-      intro:
-        "Angewandte KI und Softwareentwicklung mit Erfahrung in Sprachsystemen, Gesundheitsdaten und Entwicklungswerkzeugen.",
-      note: "Modellentwicklung · Evaluation · Bereitstellung",
-      heading: "Berufserfahrung",
-      jobs: [
+      role: "KI-Ingenieurin",
+      location: "Lalitpur, Nepal · Vor Ort",
+      period: "Okt. 2025 – Nov. 2026",
+      highlights: [
         [
-          "Okt. 2025 – Nov. 2026",
-          "KI-Forschungsingenieurin",
-          "NSDevil",
-          "Whisper, NeMo und Conformer für koreanische Spracherkennung angepasst und eine Wortfehlerrate unter 10 % erreicht; koreanische Sprachsynthese mit ESPnet entwickelt. Erklärbare Aufsatzbewertung und multimodale RAG umgesetzt. HyperCLOVAX 3B/14B mit SFT, DPO, LoRA und QLoRA angepasst und auf entfernten GPUs bereitgestellt.",
+          "Automatisierte Aufsatzbewertung",
+          "Einen Microservice-Workflow entwickelt, der koreanische Aufsätze anhand von Bewertungsrastern mit LLMs auswertet und strukturiertes, nachvollziehbares Feedback liefert.",
         ],
         [
-          "Juni 2025 – Okt. 2025",
-          "Softwareentwicklerin I",
-          "Techkraft Inc. · Abacus Insights",
-          "NLP zur Datenextraktion aus PDFs im US-Gesundheitswesen eingesetzt. Zuverlässige Datenpipelines mit Databricks, Snowflake, Python, PySpark und SQL entwickelt und gepflegt.",
+          "Multimodale Suche und Deployment",
+          "Multimodales RAG und Transformer-Modelle per CI/CD auf entfernten GPU-Servern bereitgestellt. Indexierung und Caching für die Suche optimiert.",
         ],
         [
-          "Nov. 2024 – Apr. 2025",
-          "Forschungspraktikantin KI/ML",
-          "Danson Solutions",
-          "Eine PHP-zu-Java-Übersetzungspipeline mit Meta-LLaMA und GPT-3.5 Turbo entwickelt. Modelle zur Codegenerierung angepasst und evaluiert sowie Refactoring mit Embeddings und syntaktischer Analyse untersucht.",
+          "Koreanische Sprachsysteme",
+          "Whisper-, NeMo- und Conformer-basierte Modelle auf eine Wortfehlerrate unter 10 % gebracht und koreanische Sprachsynthese mit ESPnet entwickelt.",
         ],
+        [
+          "Anpassung an Fachgebiete",
+          "HyperCLOVAX 3B und 14B mit überwachtem Fine-Tuning, DPO, LoRA und QLoRA für akademische Fachgebiete angepasst.",
+        ],
+      ],
+    },
+    projects: {
+      intro: "KI-Anwendungen und Datenpipelines für redaktionelle Abläufe, Softwareentwicklung, Dokumentensuche und Reporting.",
+      interests: [
+        ["KI-Agenten & Automatisierung", "MCP-Integrationen, Freigabeprozesse und wiederholbare LLM-Aufgaben."],
+        ["LLM-Anwendungen & RAG", "Hybride Dokumentensuche, Quellenbelege und Modellevaluation."],
+        ["Data Engineering", "Cloud-ETL, Datenqualitätsprüfungen, Lakehouse-Releases und Power BI."],
+        ["Deployment & Betrieb", "APIs, Container, CI/CD und Observability."],
       ],
     },
     education: {
@@ -736,8 +748,31 @@ const editions = {
         "Fortgeschrittene SQL-Kenntnisse",
       ],
     },
-    blogs: [
-      {
+    blogs: {
+      "mcp-newsletter-studio": {
+        title: "MCP Newsletter Studio",
+        category: "PROJEKTNOTIZ / WORKFLOW-AUTOMATISIERUNG",
+        intro: "Ein lokal betriebener Redaktionsworkflow, der mit MCP und LLMs aus wöchentlichen KI-Nachrichten einen Newsletter mit Quellenbelegen und eine prüfbare E-Mail erstellt.",
+        note: "MCP-Integrationen · Redaktionelle Freigabe",
+        lead: "Das Studio automatisiert das Sammeln und Prüfen von KI-Nachrichten, das Schreiben eines Entwurfs und die E-Mail-Aufbereitung. Gespeicherte Zwischenergebnisse machen Quellen nachvollziehbar und erlauben es, die E-Mail-Aufbereitung mit dem vorhandenen Entwurf fortzusetzen.",
+        sections: [
+          [
+            "Quellen sammeln und vereinheitlichen",
+            "Ein FastAPI-MCP-Host liest redaktionellen Kontext aus Google Drive, Gmail und Calendar. Anschließend sammelt er parallel öffentliche Belege, etwa per Websuche, arXiv und GitHub, vereinheitlicht die Ergebnisse und vergibt stabile Quellen-IDs.",
+          ],
+          [
+            "Den Entwurf schrittweise erstellen",
+            "Ollama und gehostete Modelle erstellen strukturierte Abschnitte. Der Anwendungscode prüft und kombiniert sie, ergänzt gespeicherte Quellenlinks und übergibt den Markdown-Entwurf an die E-Mail-Aufbereitung.",
+          ],
+          [
+            "Die Ausgabe validieren und freigeben",
+            "Das System prüft Quellenbelege, Inhalt und E-Mail-HTML. Das Dashboard zeigt Recherchebelege, Prüfergebnisse und responsive Vorschauen sowie Exporte in HTML, Text und EML.",
+          ],
+        ],
+        takeaway: "Die Redaktion kann die Belege einsehen, die fertige E-Mail prüfen und die konkreten Dateien zur Veröffentlichung freigeben.",
+        tags: ["MCP", "FastAPI", "Ollama", "SQLite", "Docker"],
+      },
+      llm120: {
         title: "Ein Sprachmodell auf einer Laptop-GPU entwickeln",
         category: "ENTWICKLUNGSTAGEBUCH / LLM120",
         intro:
@@ -764,7 +799,7 @@ const editions = {
           "Die Erkenntnis: Bei begrenzter Hardware zählt sorgfältiges Systems Engineering ebenso wie die Modellarchitektur.",
         tags: ["PyTorch", "Tokenizer", "Pretraining", "SFT", "DPO", "RLHF"],
       },
-      {
+      citemind: {
         title: "RAG entwickeln, das seine Belege zeigt",
         category: "ENTWICKLUNGSTAGEBUCH / CITEMIND",
         intro:
@@ -791,7 +826,7 @@ const editions = {
           "Die Erkenntnis: Vertrauenswürdiges RAG ist eine Kette aus Belegen, Daten, Diensten und beobachtbaren Entscheidungen.",
         tags: ["RAG", "Qdrant", "LangGraph", "FastAPI", "Kubernetes", "Prometheus"],
       },
-      {
+      devpilot: {
         title: "Einen KI-Debugger mit menschlicher Freigabe gestalten",
         category: "ENTWICKLUNGSTAGEBUCH / DEVPILOT",
         intro:
@@ -818,7 +853,7 @@ const editions = {
           "Die Erkenntnis: Agenten werden sicherer, wenn ihre Autorität eng begrenzt ist und Belege unabhängig entstehen.",
         tags: ["Qwen", "MCP", "FastAPI", "Freigaben", "Isolierte Tests", "OpenTelemetry"],
       },
-    ],
+    },
     cases: [
       {
         title: "CiteMind-AI-RAGOps",
@@ -937,14 +972,14 @@ const editions = {
     skills: {
       title: "Modelle verstehen. Systeme gestalten.",
       intro:
-        "Ein praxisorientiertes Werkzeugset für Entwicklung, Evaluation und Betrieb von KI-Anwendungen über den gesamten Lebenszyklus.",
-      note: "Sprach-KI · LLMs · RAGOps · Data Engineering",
+        "Ich verbinde KI-Agenten und LLM-Anwendungen mit Datenpipelines, Evaluation und Deployment.",
+      note: "Angewandte KI · KI-Agenten · Data Engineering",
       heading: "Technische Fachkenntnisse",
       groups: [
-        "KI & Modellentwicklung",
-        "Sprache & Informationssuche",
+        "KI-Agenten & LLM-Anwendungen",
+        "Machine Learning & Sprach-KI",
         "Data Engineering",
-        "Software & Betrieb",
+        "APIs, Deployment & Betrieb",
       ],
       practice: "Technische Leitlinien",
       practiceBody:
@@ -953,7 +988,7 @@ const editions = {
     contact: {
       title: "Gemeinsam etwas Sinnvolles entwickeln.",
       intro:
-        "Offen für Gespräche über KI-Entwicklung, Forschungskooperationen und anspruchsvolle technische Aufgaben.",
+        "Ich interessiere mich für Positionen im AI Engineering mit Schwerpunkt auf KI-Agenten, LLM-Anwendungen und Data Engineering.",
       note: "Standort: Witten, Deutschland",
       heading: "Hier beginnt ein Gespräch.",
       body: "Sie arbeiten an Sprache, Bildverarbeitung oder der Infrastruktur rund um ein Modell? Ich freue mich darauf, mehr über Ihr Vorhaben zu erfahren.",
@@ -990,8 +1025,27 @@ const stacks = [
   ["Qwen", "MCP", "FastAPI", "Docker", "Kubernetes", "OpenTelemetry"],
   ["Airflow", "DuckDB", "Delta Lake", "Chroma", "Ollama", "FastAPI"],
 ];
-const blogTechnical = [
-  {
+const blogTechnical = {
+  "mcp-newsletter-studio": {
+    href: newsletterRepository,
+    facts: [
+      ["9", "MCP integrations"],
+      ["3", "stages with saved outputs"],
+      ["5", "supported model backends"],
+      ["140", "tests passed in the documented local run"],
+    ],
+    architecture: [
+      ["01", "Editorial context", "Drive · Gmail · Calendar"],
+      ["02", "Public evidence", "Concurrent MCP collection"],
+      ["03", "Source records", "Normalize · deduplicate · assign IDs"],
+      ["04", "Editorial draft", "LLM sections · linked Markdown"],
+      ["05", "Email package", "Validation · HTML · text · EML"],
+      ["06", "Editorial review", "Dashboard · preview · approval"],
+    ],
+    architectureCaption:
+      "Saved source records and a Markdown draft connect research, editorial assembly, and email design. The review dashboard displays the outputs and their validation results.",
+  },
+  llm120: {
     facts: [
       ["125,077,824", "parameters in the default model"],
       ["10B", "planned pretraining-token budget"],
@@ -1009,7 +1063,7 @@ const blogTechnical = [
     architectureCaption:
       "Artifacts remain separate at every stage. The reward model branches from SFT; the online policy starts from DPO and consumes that independent reward model.",
   },
-  {
+  citemind: {
     facts: [
       ["5", "supported source types"],
       ["2-stage", "hybrid retrieval plus reranking"],
@@ -1027,7 +1081,7 @@ const blogTechnical = [
     architectureCaption:
       "The answer path is conditional rather than a single chain. Docker/Kubernetes run the frontend, backend, Qdrant, and model runtime; Prometheus and Grafana form the operations plane.",
   },
-  {
+  devpilot: {
     facts: [
       ["105", "tests passing in release 0.3.0"],
       ["5", "bounded MCP subprocess servers"],
@@ -1045,7 +1099,7 @@ const blogTechnical = [
     architectureCaption:
       "Authority narrows at every boundary. Verification is computed from the approved snapshot and runner exit status, while SQLite and exported artifacts preserve the audit trail.",
   },
-  {
+  veritylake: {
     facts: [
       ["108", "deterministic tests passing"],
       ["7", "successful Airflow DAG tasks"],
@@ -1063,10 +1117,10 @@ const blogTechnical = [
     architectureCaption:
       "Airflow orchestrates the candidate pipeline while MinIO retains raw data, Delta versions, quality, lineage, catalogs, and releases. Only the active.json compare-and-swap makes a validated candidate queryable.",
   },
-];
+};
 
 function initStandaloneBlogPage(root) {
-  const slugs = ["llm120", "citemind", "devpilot", "veritylake"];
+  const slugs = ["mcp-newsletter-studio", "citemind", "devpilot", "veritylake", "llm120"];
   const html = (value) =>
     String(value).replace(
       /[&<>"']/g,
@@ -1089,11 +1143,6 @@ function initStandaloneBlogPage(root) {
     if (["light", "dark"].includes(savedTheme)) document.documentElement.dataset.theme = savedTheme;
   } catch (_) {}
 
-  function postsForLanguage() {
-    const localized = editions[blogLanguage].blogs;
-    return [...localized, ...editions.en.blogs.slice(localized.length)];
-  }
-
   function selectedIndex() {
     const slug = new URLSearchParams(location.search).get("post");
     return slug ? slugs.indexOf(slug) : -1;
@@ -1109,7 +1158,7 @@ function initStandaloneBlogPage(root) {
 
   function renderStandaloneBlog() {
     const t = editions[blogLanguage];
-    const posts = postsForLanguage();
+    const posts = slugs.map((slug) => t.blogs[slug] ?? editions.en.blogs[slug]);
     const active = selectedIndex();
     document.documentElement.lang = blogLanguage;
     document
@@ -1132,7 +1181,10 @@ function initStandaloneBlogPage(root) {
 
     document.body.classList.add("is-reading");
     const post = posts[active];
-    const technical = blogTechnical[active];
+    const technical = blogTechnical[slugs[active]];
+    const repoLink = technical.href
+      ? `<a class="text-link" href="${html(technical.href)}" target="_blank" rel="noopener">${html(t.ui.repo)}${arrow}</a>`
+      : "";
     const sectionMarkup = post.sections
       .map((section, index) => {
         const paragraphs = Array.isArray(section[1]) ? section[1] : [section[1]];
@@ -1147,7 +1199,7 @@ function initStandaloneBlogPage(root) {
     const tocItems = post.sections.map((section, index) => `<button type="button" data-blog-section="${index}"><span>${String(index + 1).padStart(2, "0")}</span>${html(section[0])}</button>`).join("");
     const previous = (active - 1 + posts.length) % posts.length;
     const next = (active + 1) % posts.length;
-    root.innerHTML = `<div class="blog-page-bar"><a href="/blog/">← ${html(t.ui.backToBlogs)}</a><div><button class="copy-article-link" type="button">Copy link</button><span>${String(active + 1).padStart(2, "0")} / ${String(posts.length).padStart(2, "0")}</span></div></div><article class="blog-post"><header class="blog-post-hero"><p class="eyebrow">${html(post.category)}</p><h1>${html(post.title)}</h1><p class="blog-post-deck">${html(post.intro)}</p><div class="blog-post-meta"><span>${html(t.ui.byline)}</span><span>${html(post.note)}</span></div></header><details class="blog-mobile-toc"><summary>${html(t.ui.onThisPage)} <span>Open ↓</span></summary>${tocItems}</details><div class="blog-article-layout"><aside class="blog-toc"><p>${html(t.ui.onThisPage)}</p>${tocItems}</aside><div class="blog-post-body"><p class="blog-post-lead">${html(post.lead)}</p><section class="blog-facts" aria-labelledby="blog-facts-title"><p class="eyebrow" id="blog-facts-title">${html(t.ui.atGlance)}</p><div>${technical.facts.map((fact) => `<p><strong>${html(fact[0])}</strong><span>${html(fact[1])}</span></p>`).join("")}</div></section><figure class="architecture-diagram"><figcaption><span><span class="eyebrow">${html(t.ui.architecture)}</span><strong>${html(t.ui.architectureNote)}</strong></span></figcaption><ol>${technical.architecture.map((node) => `<li><span>${html(node[0])}</span><strong>${html(node[1])}</strong><small>${html(node[2])}</small></li>`).join("")}</ol><p>${html(technical.architectureCaption)}</p></figure><p class="eyebrow article-kicker">${html(t.ui.deepDive)}</p>${sectionMarkup}${workflow}<blockquote>${html(post.takeaway)}</blockquote><div class="tags">${post.tags.map((tag) => `<span>${html(tag)}</span>`).join("")}</div><nav class="article-navigation" aria-label="More articles"><a href="/blog/?post=${slugs[previous]}"><small>Previous story</small><strong>← ${html(posts[previous].title)}</strong></a><a href="/blog/?post=${slugs[next]}"><small>Next story</small><strong>${html(posts[next].title)} →</strong></a></nav></div></div></article><button class="back-to-top" type="button" aria-label="Back to top">↑<span>Top</span></button>`;
+    root.innerHTML = `<div class="blog-page-bar"><a href="/blog/">← ${html(t.ui.backToBlogs)}</a><div><button class="copy-article-link" type="button">Copy link</button><span>${String(active + 1).padStart(2, "0")} / ${String(posts.length).padStart(2, "0")}</span></div></div><article class="blog-post"><header class="blog-post-hero"><p class="eyebrow">${html(post.category)}</p><h1>${html(post.title)}</h1><p class="blog-post-deck">${html(post.intro)}</p><div class="blog-post-meta"><span>${html(t.ui.byline)}</span><span>${html(post.note)}</span></div></header><details class="blog-mobile-toc"><summary>${html(t.ui.onThisPage)} <span>Open ↓</span></summary>${tocItems}</details><div class="blog-article-layout"><aside class="blog-toc"><p>${html(t.ui.onThisPage)}</p>${tocItems}</aside><div class="blog-post-body"><p class="blog-post-lead">${html(post.lead)}</p><section class="blog-facts" aria-labelledby="blog-facts-title"><p class="eyebrow" id="blog-facts-title">${html(t.ui.atGlance)}</p><div>${technical.facts.map((fact) => `<p><strong>${html(fact[0])}</strong><span>${html(fact[1])}</span></p>`).join("")}</div></section><figure class="architecture-diagram"><figcaption><span><span class="eyebrow">${html(t.ui.architecture)}</span><strong>${html(t.ui.architectureNote)}</strong></span></figcaption><ol>${technical.architecture.map((node) => `<li><span>${html(node[0])}</span><strong>${html(node[1])}</strong><small>${html(node[2])}</small></li>`).join("")}</ol><p>${html(technical.architectureCaption)}</p></figure><p class="eyebrow article-kicker">${html(t.ui.deepDive)}</p>${sectionMarkup}${workflow}<blockquote>${html(post.takeaway)}</blockquote><div class="tags">${post.tags.map((tag) => `<span>${html(tag)}</span>`).join("")}</div>${repoLink}<nav class="article-navigation" aria-label="More articles"><a href="/blog/?post=${slugs[previous]}"><small>Previous story</small><strong>← ${html(posts[previous].title)}</strong></a><a href="/blog/?post=${slugs[next]}"><small>Next story</small><strong>${html(posts[next].title)} →</strong></a></nav></div></div></article><button class="back-to-top" type="button" aria-label="Back to top">↑<span>Top</span></button>`;
 
     const copyButton = root.querySelector(".copy-article-link");
     copyButton?.addEventListener("click", async () => {
@@ -1237,10 +1289,10 @@ const credentials = [
   ["HackerRank SQL", "1vE1UD0T8oaPsLURdW2OsJmryVjAwCWxV"],
 ];
 const skillSets = [
-  "PyTorch, TensorFlow, Keras, Scikit-learn, Transformers, Whisper, NeMo, ESPnet, OpenCV, YOLO",
-  "SFT, DPO, LoRA, QLoRA, LangGraph, LangChain, BM25, FAISS, Qdrant, RAG, MCP",
-  "SQL, PySpark, Apache Spark, Databricks, Snowflake, Airflow, Kafka, Delta Lake, DuckDB, Azure Data Factory, ADLS, AWS S3, Redshift",
-  "Python, FastAPI, Docker, Kubernetes, REST APIs, Git, Linux, CI/CD, PostgreSQL, MySQL, MongoDB, Prometheus, OpenTelemetry",
+  "MCP, LangGraph, LangChain, Ollama, RAG, Qdrant, FAISS, hybrid retrieval, reranking",
+  "PyTorch, Transformers, Whisper, NeMo, ESPnet, TensorFlow, Scikit-learn, OpenCV, YOLO, SFT, DPO, LoRA, QLoRA",
+  "SQL, PySpark, Databricks, Snowflake, Airflow, Kafka, Delta Lake, DuckDB, Azure Data Factory, ADLS Gen2, Synapse SQL, Power BI",
+  "Python, FastAPI, REST APIs, Docker, Kubernetes, CI/CD, Git, Linux, PostgreSQL, AWS S3, Prometheus, OpenTelemetry",
 ];
 const email = "punama.0918@gmail.com";
 const linkedin = "https://www.linkedin.com/in/punam-adhikari-a29617231/";
@@ -1310,58 +1362,187 @@ function leftIntro(data, chapter, titleClass = "") {
 }
 
 const experienceProfilesDe = [
-  { name: "NSDevil", location: "Lalitpur, Nepal · Vor Ort", role: "KI-Forschungsingenieurin", period: "Okt. 2025 – Nov. 2026", summary: "Ich entwickle und überführe KI-Systeme für Sprache, Bewertung, Retrieval und Model Deployment in produktionsnahe Umgebungen – von Experimenten und Evaluation bis zur Auslieferung.", highlights: [["Koreanische Sprach-KI", "Fine-Tuning von Whisper, NeMo und Conformer für koreanische Spracherkennung mit einer Wortfehlerrate unter 10 Prozent sowie Entwicklung koreanischer Sprachsynthese mit ESPnet."], ["Erklärbare Bewertung", "Entwicklung eines erklärbaren Systems zur Bewertung koreanischer Aufsätze mit Microservices und LLM-basierter Rubrik-Auswertung."], ["LLM-Anpassung", "Fine-Tuning von HyperCLOVAX 3B und 14B mit SFT, DPO, LoRA und QLoRA für mehrere akademische Domänen."], ["Multimodales RAG & Deployment", "Entwicklung eines produktionsnahen multimodalen Retrieval-Systems und Deployment von Transformer-Modellen auf entfernter GPU-Infrastruktur mit CI/CD."]] },
   { name: "Abacus Insights", mode: "Vor Ort", role: "Software Engineer I", period: "Juni 2025 – Okt. 2025", summary: "Ich entwickelte und betreute zuverlässige Datenworkflows für Gesundheitsinformationen und verband Dokumentenintelligenz mit skalierbarem Cloud Data Engineering.", highlights: [["Dokumentenintelligenz im Gesundheitswesen", "Einsatz von NLP zur automatisierten PDF-Datenextraktion und zur Verbesserung von Genauigkeit und Effizienz."], ["Cloud-Datenpipelines", "Entwicklung und Betrieb von ETL-Workflows mit Databricks, Snowflake, Python, PySpark und SQL."], ["Qualität & Zuverlässigkeit", "Optimierung von Datenprodukten sowie Überwachung von Pipelines für eine unterbrechungsfreie Datenbereitstellung."], ["Zusammenarbeit", "Übersetzung fachlicher Anforderungen in skalierbare Datenlösungen innerhalb agiler Engineering-Teams."]] },
-  { name: "Danson Solutions", mode: "Hybrid", role: "AI/ML Research Intern", period: "Nov. 2024 – Apr. 2025", summary: "Ich untersuchte praktische Anwendungen von Sprachmodellen für Softwaretransformation und verband Experimente, Evaluation und Forschungsdokumentation.", highlights: [["Code-Übersetzung", "Entwicklung einer PHP-zu-Java-Pipeline mit Meta-LLaMA und GPT-3.5 Turbo."], ["LLM-Evaluation", "Fine-Tuning und Evaluation von Sprachmodellen für Codegenerierung mit strukturiertem Prompt Engineering."], ["KI-gestütztes Refactoring", "Untersuchung von Code-Refactoring mit Embeddings, syntaktischer Analyse und modellgestützten Transformationsabläufen."], ["Forschungszusammenarbeit", "Arbeit mit einem verteilten Forschungsteam an multimodalen Datensätzen und Dokumentation experimenteller Ergebnisse."]] },
+  {
+    name: "Danson Solutions",
+    mode: "Hybrid",
+    role: "AI/ML Research Intern",
+    period: "Nov. 2024 – Apr. 2025",
+    highlights: [
+      ["Automatisierte Code-Migration", "Eine Pipeline für die Migration von PHP nach Java mit Meta Llama und GPT-3.5 Turbo entwickelt."],
+      ["Evaluation von generiertem Code", "Sprachmodelle für die Codegenerierung angepasst, strukturierte Prompts erstellt und die Ausgaben anhand der Aufgabenanforderungen bewertet."],
+      ["KI-gestütztes Refactoring", "Embeddings und Syntaxanalyse für LLM-gestütztes Refactoring untersucht und Ergebnisse für das verteilte Team dokumentiert."],
+    ],
+  },
 ];
 
-const projectSpreads = [
-  [
-    { section: "LLM-Based Project", title: "LLM120", kind: "Language model engineering", summary: "A reproducible single-GPU training system for building and aligning a 125M-parameter decoder-only language model from random initialization, including data preparation, tokenizer training, pretraining, evaluation, and post-training.", points: ["Built a byte-level BPE tokenizer and fingerprinted corpus, vocabulary, and manifest artifacts for reproducible data preparation across a single-GPU workflow.", "Implemented a 125M-parameter, 30-layer Llama-style decoder with grouped-query attention, RoPE, RMSNorm, and tied embeddings.", "Separated pretraining, generation, SFT, DPO, reward modeling, and RLOO into resumable command-line workflows.", "Added atomic checkpoint writes, optimizer/RNG restoration, configuration-hash validation, memory-mapped token shards, and gradient checkpointing for an 8 GB GPU."], stack: "PyTorch · Transformers · Tokenizers · SFT · DPO · RLOO", href: "/blog/?post=llm120", link: "Read case study" },
-    { section: "RAG Project", title: "CiteMind", kind: "Evidence-grounded research assistant", summary: "A full-stack research assistant that turns PDFs, Markdown, web pages, and arXiv papers into source-grounded answers with inspectable retrieval, claim verification, and streaming response workflows.", points: ["Ingested PDFs, Markdown, web pages, and arXiv sources using 1,000-character chunks with 200-character overlap, dense embeddings, sparse BM25-style vectors, and session-scoped Qdrant collections.", "Applied a Sentence Transformers cross-encoder reranker to select higher-quality evidence before answer generation.", "Implemented conditional LangGraph routing for direct answers, retrieval, query rewriting, web search, and claim verification.", "Exposed citations, retrieved passages, graph state, and Server-Sent Events through FastAPI and React; evaluated retrieval and generation behavior with a DeepEval-based pipeline."], stack: "FastAPI · LangGraph · Qdrant · BM25 · Cross-Encoder · React", href: "/blog/?post=citemind", link: "Read case study" },
-  ],
-  [
-    { section: "Agentic AI Project", title: "DevPilot", kind: "Human-governed AI debugging", summary: "An evidence-first debugging workbench that lets an open-weight LLM investigate Python repository failures while application code retains control of authorization, isolation, editing, test execution, and verification.", points: ["Exposed five bounded MCP subprocess tools for repository files, Git context, BM25 search, fixed pytest execution, and read-only SQLite inspection.", "Required signed, hash-checked approvals for edits and test runs, and performed all changes inside sanitized disposable workspaces.", "Compared baseline and post-edit pytest results across three scripted fixture replays with independent verification rather than trusting the model’s repair claim.", "Packaged patches, reports, traces, approval records, and test evidence; added Docker/Kubernetes runners, Helm/GitOps deployment, Prometheus metrics, and OpenTelemetry traces."], stack: "Qwen · MCP · FastAPI · Pytest · Docker · Kubernetes · OpenTelemetry", href: "/blog/?post=devpilot", link: "Read case study" },
-    { section: "Computer Vision Project", title: "Web-Based Proctoring", kind: "Real-time exam monitoring", summary: "A modular webcam-monitoring pipeline that combines object detection, face verification, anti-spoofing, head-pose estimation, and facial-landmark signals to produce reviewable online-exam alerts.", points: ["Ran YOLOv3/OpenCV DNN inference on webcam frames resized to 25% scale and a 416×416 input to detect people and prohibited objects with confidence and non-maximum-suppression filtering.", "Implemented candidate verification with face-recognition embeddings and a color-space histogram classifier for face anti-spoofing.", "Computed gaze, blink, and mouth-aspect ratios from Dlib’s 68-point facial landmarks and applied 10-frame temporal buffers to stabilize behavioral alerts.", "Integrated OpenCV face detection, TensorFlow head-pose inference, temporal alert counters, and annotated monitoring output into a single runtime loop."], stack: "Python · OpenCV DNN · YOLOv3 · Dlib · TensorFlow · Scikit-learn", href: "https://github.com/Punam918/Web_Based_Proctoring", link: "View repository" },
-  ],
-  [
-    { section: "Data Engineering", title: "VerityLake", kind: "Governed data and retrieval platform", summary: "A local-first data-to-RAG platform that publishes a validated dataset only after data quality, vector consistency, catalog, model identity, and release-manifest checks pass.", points: ["Orchestrated robots-aware scraping and initialize-to-publish processing with a seven-task Airflow DAG across Bronze, Silver, Gold, embedding, and release stages.", "Used MinIO/S3, Delta Lake, and DuckDB for immutable raw evidence, normalized tables, deterministic deduplication, quality reports, quarantine, and catalog metadata.", "Created run-scoped Chroma collections and model-aware embedding caches, then verified vector counts, dimensions, and self-retrieval before publication; the documented release contained 113 vectors across 340 lakehouse objects.", "Published immutable release manifests through a compare-and-swap active pointer with retained rollback targets; validated the platform with 108 deterministic tests and served citation-validated answers through FastAPI and Ollama."], stack: "Airflow · DuckDB · Delta Lake · MinIO · Chroma · FastAPI", href: "/blog/?post=veritylake", link: "Read case study" },
-    { section: "Data Engineering", title: "Bank Loan Analytics", kind: "Airflow data pipeline and BI", summary: "An Airflow-orchestrated loan analytics pipeline that extracts source CSV data, applies repeatable cleaning rules, publishes cloud storage outputs, and supports Power BI reporting.", points: ["Implemented a three-stage Airflow DAG with separate extraction, transformation, and load tasks plus task-to-task data handoff through XCom.", "Pulled source data from a GitHub raw endpoint, parsed it with pandas, removed null records, normalized column names, and serialized the transformed result.", "Wrote the curated financial dataset to Azure Data Lake Storage Gen2 using the ABFS filesystem interface.", "Connected the pipeline output to Power BI views for loan-performance exploration, trend analysis, and decision-support reporting."], stack: "Apache Airflow · Python · Pandas · Azure Data Lake Storage · Power BI", href: "https://github.com/Punam918/BankLoanAnalysis", link: "View repository" },
-  ],
-];
-
-const adventureWorksProject = {
-  section: "Data Engineering",
-  title: "AdventureWorks Data Engineering",
-  summary: "An end-to-end Azure medallion pipeline that moves AdventureWorks source files through parameterized ingestion, distributed transformation, serverless SQL modeling, and Power BI reporting.",
-  points: [
-    "Parameterized Azure Data Factory Copy Data activities and datasets to ingest approximately 10 HTTP/CSV source files into organized ADLS Gen2 Bronze paths.",
-    "Applied PySpark transformations in Azure Databricks and published cleaned, aggregated Parquet datasets into the Silver layer.",
-    "Created serverless Azure Synapse SQL views over Silver data and materialized Gold-layer external structures with CETAS for analytical access.",
-    "Connected six curated sales, customer, product, returns, territory, and calendar entities to Power BI for business reporting and exploration.",
-  ],
-  stack: "Azure Data Factory · ADLS Gen2 · Databricks · PySpark · Synapse SQL · Power BI",
-};
-
-const projectPages = [...projectSpreads.flat(), adventureWorksProject];
-
-const projectPagesDe = [
-  { title: "LLM120", summary: "Ein durchgängiges System zum Trainieren eines kompakten Decoder-Sprachmodells von zufälliger Initialisierung auf einer einzelnen Laptop-GPU. Das Projekt reicht von Rohdokumenten und Tokenizer-Training bis zur Evaluation und Ausrichtung des Assistenten.", points: ["Training eines eigenen Byte-Level-BPE-Tokenizers mit reproduzierbaren Korpus- und Vokabularartefakten.", "Implementierung eines Transformers mit 125 Millionen Parametern, Grouped-Query Attention und konfigurierbaren Trainingskomponenten.", "Aufbau separater Workflows für Pretraining, Evaluation, SFT, DPO, Reward-Modell und RLOO.", "Atomare Checkpoints, Wiederherstellung des Trainingszustands und Hardware-Kontrollen für eine GPU mit 8 GB Speicher."], stack: "PyTorch · Transformers · Tokenizers · DPO · RLOO" },
-  { title: "CiteMind", summary: "Ein Recherchearbeitsplatz für wissenschaftliche Publikationen mit evidenzbasierter Suche und Generierung. Quellenpassagen, Zitate und Retrieval-Entscheidungen bleiben sichtbar und überprüfbar.", points: ["Kombination aus semantischer Vektorsuche und lexikalischem Retrieval für Fachbegriffe und inhaltliche Ähnlichkeit.", "Cross-Encoder-Reranking zur Priorisierung der relevantesten Passagen vor der Generierung.", "Bedingter LangGraph-Workflow für Retrieval, Verifikation, Query-Rewriting und externe Suche.", "Streaming-Antworten mit Quellenbelegen, isolierten Sitzungen und einer nachvollziehbaren Rechercheoberfläche."], stack: "FastAPI · LangGraph · Qdrant · React · Docker" },
-  { title: "DevPilot", summary: "Ein KI-gestützter Debugging-Arbeitsplatz mit begrenzten Berechtigungen und menschlicher Freigabe. Er untersucht konkrete Fehler, schlägt prüfbare Änderungen vor und liefert nachvollziehbare Verifikationsergebnisse.", points: ["Begrenzung der Modellaktionen durch validierte MCP-Werkzeuge und explizite Freigabeschritte.", "Verwendung bereinigter, temporärer Arbeitskopien zum Schutz des ursprünglichen Repositorys.", "Fest definierte Testabläufe vor und nach Änderungen zur Prüfung tatsächlicher Reparaturen.", "Export von Patches, Berichten, Traces, Freigaben und Testergebnissen für unabhängige Reviews."], stack: "Qwen · MCP · FastAPI · Docker · OpenTelemetry" },
-  { title: "Webbasiertes Proctoring", summary: "Ein Computer-Vision-System mit sieben Modulen zur Überwachung von Online-Prüfungen anhand von Identität, Verhalten und Umgebung. Webcam-Frames werden analysiert und relevante Ereignisse als Live-Hinweise bereitgestellt.", points: ["Erkennung von Personen, mehreren Gesichtern und unerlaubten Objekten mit YOLO und OpenCV.", "Gesichtsverifikation mit Dlib-Embeddings sowie zusätzliche Anti-Spoofing-Klassifikation.", "Analyse von Blickrichtung und Mundbewegungen anhand zeitlicher Schwellenwerte und Gesichtslandmarken.", "Integration von Kopfhaltung, Modulergebnissen und Alarmregeln in eine browserbasierte Pipeline."], stack: "Python · OpenCV · YOLO · Dlib · Scikit-learn · TensorFlow" },
-  { title: "VerityLake", summary: "Eine lokal betriebene, kontrollierte Datenplattform, die Ingestion, Validierung, Lakehouse-Releases, Retrieval und Zitiernachweise verbindet. Datenqualität und Release-Identität sind Teil der Antwortpipeline.", points: ["Orchestrierung von Bronze-, Silver- und Gold-Transformationen über einen Airflow-Workflow mit sieben Tasks.", "Schema-Prüfungen, Deduplizierung, Qualitätsberichte, Quarantänepfade und unveränderliche Rohdaten.", "Versionierte Delta-Snapshots mit Lineage-Metadaten und reversiblen Release-Zeigern.", "Verknüpfung jedes validierten Snapshots mit Vektorindex und Modellidentität für reproduzierbares Retrieval."], stack: "Airflow · DuckDB · Delta Lake · MinIO · Chroma" },
-  { title: "Bankkredit-Analyse", summary: "Ein cloudorientierter Analyseworkflow, der Rohdaten zu Krediten in zuverlässige Datensätze und entscheidungsrelevante Berichte überführt. Ingestion, verteilte Verarbeitung, Orchestrierung und Visualisierung bilden eine wiederholbare Pipeline.", points: ["Automatisierte Ingestion mit Azure Data Factory und strukturierte Ablage in Cloud Storage.", "Datenbereinigung, Transformation und Feature-Aufbereitung mit Databricks und PySpark.", "Planung und Überwachung der Transformationsjobs durch Airflow-DAGs.", "Power-BI-Dashboards für Genehmigungstrends, Kundensegmentierung und Kreditrisiken."], stack: "PySpark · Databricks · Airflow · Azure Data Factory · Power BI" },
-  { title: "AdventureWorks Data Engineering", summary: "Eine durchgängige Azure-Datenpipeline, die den AdventureWorks-Datensatz über eine Medallion-Architektur von der Ingestion bis zu Transformation, Analyse und Reporting verarbeitet.", points: ["Parametrisierte Azure-Data-Factory-Pipeline für mehrere Quelldateien in die Bronze-Schicht von ADLS Gen2.", "Transformation und Veröffentlichung von Parquet-Daten in der Silver-Schicht mit Databricks und PySpark.", "Serverlose Synapse-SQL-Views und analytische Gold-Strukturen für nachgelagerte Abfragen.", "Anbindung kuratierter Verkaufsdaten an Power BI für interaktive Auswertungen."], stack: "Azure Data Factory · ADLS Gen2 · Databricks · PySpark · Synapse Analytics · Power BI" },
+const projectPages = [
+  {
+    title: "MCP Newsletter Studio",
+    stack: "Python · FastAPI · Model Context Protocol · Ollama · SQLite · Docker",
+    href: newsletterRepository,
+    en: {
+      summary: "A local-first application that turns a week of AI news into a source-linked newsletter and prepares an email package for editorial approval.",
+      points: [
+        "Built a FastAPI MCP host with nine integrations, including read-only Google Drive, Gmail, and Calendar and public sources such as arXiv and GitHub.",
+        "Normalized and deduplicated sources, saved intermediate outputs, and used Ollama or hosted models to generate a cited Markdown draft.",
+        "Validated citations and email HTML, then exported HTML, text, and EML files through a dashboard for human review.",
+      ],
+    },
+    de: {
+      summary: "Eine lokal betriebene Anwendung, die wöchentliche KI-Nachrichten zu einem Newsletter mit Quellenbelegen verarbeitet und als E-Mail zur redaktionellen Freigabe aufbereitet.",
+      points: [
+        "Einen FastAPI-MCP-Host mit neun Integrationen entwickelt, darunter Lesezugriffe auf Google Drive, Gmail und Calendar sowie öffentliche Quellen wie arXiv und GitHub.",
+        "Quellen vereinheitlicht und dedupliziert, Zwischenergebnisse gespeichert und mit Ollama oder gehosteten Modellen einen Markdown-Entwurf mit Quellenbelegen erzeugt.",
+        "Quellenbelege und E-Mail-HTML validiert und HTML-, Text- und EML-Dateien über ein Dashboard zur Freigabe bereitgestellt.",
+      ],
+    },
+  },
+  {
+    title: "CiteMind",
+    stack: "FastAPI · LangGraph · Qdrant · BM25 · React · Kubernetes · Prometheus",
+    href: "/blog/?post=citemind",
+    en: {
+      summary: "A document assistant that answers questions about PDFs, web pages, and papers with passages users can inspect.",
+      points: [
+        "Built document ingestion and session-scoped Qdrant indexes for dense and sparse retrieval, with cross-encoder reranking to prioritize evidence.",
+        "Used LangGraph to route requests through retrieval, query rewriting, web search, or claim verification as needed.",
+        "Streamed answers and citations through FastAPI and React, evaluated retrieval with DeepEval, and added Prometheus monitoring.",
+      ],
+    },
+    de: {
+      summary: "Ein Dokumentenassistent, der Fragen zu PDFs, Webseiten und Fachartikeln beantwortet und die zugrunde liegenden Textstellen anzeigt.",
+      points: [
+        "Eine Pipeline für den Dokumentenimport und sitzungsbezogene Qdrant-Indizes für dichte und dünnbesetzte Vektorsuche mit Cross-Encoder-Reranking aufgebaut.",
+        "Anfragen mit LangGraph bei Bedarf an Dokumentensuche, Anfrageumformulierung, Websuche oder Aussagenprüfung geleitet.",
+        "Antworten und Quellen über FastAPI und React gestreamt, Retrieval mit DeepEval evaluiert und Prometheus-Monitoring ergänzt.",
+      ],
+    },
+  },
+  {
+    title: "DevPilot",
+    stack: "Qwen · MCP · FastAPI · Pytest · Docker · Kubernetes · OpenTelemetry",
+    href: "/blog/?post=devpilot",
+    en: {
+      summary: "An AI debugging tool that investigates Python test failures and proposes fixes for human review.",
+      points: [
+        "Connected an LLM to bounded MCP tools for reading repositories, searching code, and checking test evidence.",
+        "Required human approval for edits and test runs in isolated workspaces and compared pytest results before and after each proposed change.",
+        "Exported patches, run reports, traces, and verification results. Added Docker and Kubernetes runners and OpenTelemetry instrumentation.",
+      ],
+    },
+    de: {
+      summary: "Ein KI-Debugging-Tool, das fehlgeschlagene Python-Tests untersucht und Korrekturen zur Prüfung vorschlägt.",
+      points: [
+        "Ein LLM mit MCP-Werkzeugen zum Lesen von Repositories, zur Codesuche und zur Prüfung von Testergebnissen verbunden.",
+        "Freigaben für Änderungen und Testläufe in isolierten Arbeitskopien verlangt und pytest-Ergebnisse vor und nach Änderungen verglichen.",
+        "Patches, Berichte, Traces und Prüfergebnisse exportiert und Docker- und Kubernetes-Runner sowie OpenTelemetry ergänzt.",
+      ],
+    },
+  },
+  {
+    title: "Web-Based Proctoring",
+    stack: "Python · OpenCV · YOLOv3 · Dlib · TensorFlow · Scikit-learn",
+    href: "https://github.com/Punam918/Web_Based_Proctoring",
+    en: {
+      summary: "A real-time exam monitoring pipeline that analyzes webcam video and presents reviewable alerts.",
+      points: [
+        "Combined YOLOv3 and OpenCV object detection with face verification and anti-spoofing to flag relevant events.",
+        "Tracked gaze, mouth movement, and head pose, using short frame buffers to stabilize alerts.",
+        "Integrated the modules into one runtime and reduced the inference input size for lower-end hardware.",
+      ],
+    },
+    de: {
+      summary: "Eine Echtzeit-Pipeline zur Online-Prüfungsaufsicht, die Webcam-Videos auswertet und überprüfbare Hinweise ausgibt.",
+      points: [
+        "YOLOv3 und OpenCV mit Gesichtsverifikation und Täuschungserkennung kombiniert, um relevante Ereignisse zu markieren.",
+        "Blickrichtung, Mundbewegung und Kopfhaltung analysiert und kurze Bildpuffer zur Stabilisierung der Hinweise eingesetzt.",
+        "Die Module in einer Laufzeitumgebung zusammengeführt und die Eingabebilder für leistungsschwächere Geräte verkleinert.",
+      ],
+    },
+  },
+  {
+    title: "VerityLake",
+    stack: "Airflow · DuckDB · Delta Lake · MinIO · Chroma · Ollama · FastAPI",
+    href: "/blog/?post=veritylake",
+    en: {
+      summary: "A data-to-RAG platform that builds validated lakehouse releases and serves answers traceable to their source data.",
+      points: [
+        "Orchestrated ingestion, Bronze/Silver/Gold transformations, embeddings, and publication in a seven-task Airflow DAG.",
+        "Used DuckDB, Delta Lake, and MinIO for deduplication, quality reports, quarantine, and versioned data with lineage.",
+        "Checked vector indexes before release, supported rollback to validated snapshots, and served citation-checked answers through FastAPI.",
+      ],
+    },
+    de: {
+      summary: "Eine Data-to-RAG-Plattform, die geprüfte Lakehouse-Releases erzeugt und Antworten bis zu ihren Quelldaten nachvollziehbar macht.",
+      points: [
+        "Datenaufnahme, Bronze-/Silver-/Gold-Transformationen, Embeddings und Veröffentlichung in einem Airflow-DAG mit sieben Tasks orchestriert.",
+        "Deduplizierung, Qualitätsberichte, Quarantäne und versionierte Daten mit Herkunftsnachweisen mit DuckDB, Delta Lake und MinIO umgesetzt.",
+        "Vektorindizes vor der Freigabe geprüft, Rollbacks auf validierte Snapshots unterstützt und Antworten mit geprüften Quellenbelegen über FastAPI bereitgestellt.",
+      ],
+    },
+  },
+  {
+    title: "AdventureWorks Data Engineering",
+    stack: "Azure Data Factory · ADLS Gen2 · Databricks · PySpark · Synapse SQL · Power BI",
+    href: "https://github.com/Punam918/Adventurework_dataengineering",
+    en: {
+      summary: "An Azure data pipeline that transforms raw AdventureWorks files into datasets for Power BI reporting.",
+      points: [
+        "Parameterized Azure Data Factory ingestion to land multiple CSV datasets in the ADLS Gen2 Bronze layer.",
+        "Transformed the data with PySpark in Databricks and wrote curated Parquet to the Silver layer.",
+        "Created Gold-layer SQL views and external tables in serverless Synapse, then connected six datasets to Power BI for reporting.",
+      ],
+    },
+    de: {
+      summary: "Eine Azure-Datenpipeline, die AdventureWorks-Rohdaten zu Datensätzen für Power-BI-Berichte aufbereitet.",
+      points: [
+        "Die Datenaufnahme in Azure Data Factory parametrisiert und mehrere CSV-Datensätze in der Bronze-Schicht von ADLS Gen2 abgelegt.",
+        "Daten mit PySpark in Databricks transformiert und aufbereitete Parquet-Dateien in der Silver-Schicht gespeichert.",
+        "SQL-Views und externe Tabellen für die Gold-Schicht in Serverless Synapse erstellt und sechs Datensätze für Berichte an Power BI angebunden.",
+      ],
+    },
+  },
+  {
+    title: "Bank Loan Analytics",
+    stack: "Airflow · Python · Pandas · ADLS Gen2 · Power BI",
+    href: "https://github.com/Punam918/BankLoanAnalysis",
+    en: {
+      summary: "A repeatable loan data preparation pipeline with Power BI reporting.",
+      points: [
+        "Built an Airflow DAG that extracts a source CSV, removes incomplete rows, and standardizes column names with pandas.",
+        "Loaded the cleaned dataset into Azure Data Lake Storage Gen2.",
+        "Created Power BI reports to explore loan performance and lending trends.",
+      ],
+    },
+    de: {
+      title: "Bankkredit-Analyse",
+      summary: "Eine wiederholbare Pipeline zur Aufbereitung von Kreditdaten mit Power-BI-Berichten.",
+      points: [
+        "Einen Airflow-DAG zur Extraktion aus CSV, zum Entfernen unvollständiger Zeilen und zur Vereinheitlichung der Spaltennamen mit pandas entwickelt.",
+        "Den bereinigten Datensatz in Azure Data Lake Storage Gen2 geladen.",
+        "Power-BI-Berichte für die Analyse von Kreditperformance und Kredittrends erstellt.",
+      ],
+    },
+  },
 ];
 
 function projectsIntroPage() {
-  if (language === "de") return `<article class="projects-intro"><p>Technische Interessen</p><h1>Projekte</h1><p class="projects-intro-lead">Meine Interessen umfassen künstliche Intelligenz, maschinelles Lernen, LLMs, RAG, Data Engineering und DevOps. In diesen Projekten untersuche ich, wie Modelle, Daten und Software zu praktischen und zuverlässigen Anwendungen zusammenwirken.</p><div class="project-interests"><div><strong>KI & maschinelles Lernen</strong><span>Entwicklung und Evaluation von Machine-Learning- und Computer-Vision-Lösungen.</span></div><div><strong>LLMs & RAG</strong><span>Sprachmodelle, Retrieval und quellenbasierte KI-Anwendungen.</span></div><div><strong>Data Engineering</strong><span>Zuverlässige Datenpipelines, Analyseworkflows und Cloud-Datenplattformen.</span></div><div><strong>DevOps & Systeme</strong><span>APIs, Container, CI/CD, Observability und zuverlässige Deployment-Workflows.</span></div></div></article>`;
-  return `<article class="projects-intro"><p>Technical interests</p><h1>Projects</h1><p class="projects-intro-lead">My interests span artificial intelligence, machine learning, LLMs, RAG, data engineering, and DevOps. Through these projects, I explore how models, data, and software can work together to create practical and reliable applications.</p><div class="project-interests"><div><strong>AI & Machine Learning</strong><span>Building and evaluating machine-learning and computer-vision solutions for practical applications.</span></div><div><strong>LLMs & RAG</strong><span>Exploring language models, retrieval, and grounded AI applications.</span></div><div><strong>Data Engineering</strong><span>Designing reliable data pipelines, analytics workflows, and cloud data platforms.</span></div><div><strong>DevOps & Systems</strong><span>Supporting applications with APIs, containers, CI/CD, observability, and dependable deployment workflows.</span></div></div></article>`;
+  const t = editions[language];
+  const { intro, interests } = t.projects;
+  const items = interests.map(([title, detail]) =>
+    `<div><strong>${e(title)}</strong><span>${e(detail)}</span></div>`,
+  ).join("");
+  return `<article class="projects-intro"><h1>${e(t.chapters[3])}</h1><p class="projects-intro-lead">${e(intro)}</p><div class="project-interests">${items}</div></article>`;
 }
 
-function projectPage(project, number) {
-  return `<article class="project-sheet"><h1>${e(project.title)}</h1><p class="project-summary">${e(project.summary)}</p><ul>${project.points.map((point) => `<li>${e(point)}</li>`).join("")}</ul><p class="project-stack">${e(project.stack)}</p></article>`;
+function projectPage(project) {
+  const { title = project.title, summary, points } = project[language];
+  const ui = editions[language].ui;
+  const link = project.href.startsWith("/")
+    ? `<a class="text-link project-link" href="${e(project.href)}">${e(ui.readArticle)}${icon("arrow-up-right")}</a>`
+    : external(project.href, ui.repo, "text-link project-link");
+  return `<article class="project-sheet"><h1>${e(title)}</h1><p class="project-summary">${e(summary)}</p><ul>${points.map((point) => `<li>${e(point)}</li>`).join("")}</ul><p class="project-stack">${e(project.stack)}</p>${link}</article>`;
 }
 
 function cvPathForLanguage() {
@@ -1379,13 +1560,10 @@ function content(index = current) {
     left = `<div class="running-head"><span>${e(t.chapters[0])}</span><span>01 / 06</span></div><h1 class="profile-name">Punam<br><em>Adhikari</em></h1><p class="profile-role">${e(a.role)}</p><picture><source srcset="/assets/Punam-Picture.webp" type="image/webp"><img class="portrait" src="/assets/Punam-Picture.png" alt="${e(t.ui.portrait)}" width="900" height="900" fetchpriority="high"></picture><div class="portrait-caption portrait-location"><span>${e(t.ui.location)}</span></div>`;
     right = `<h2>${e(a.title)}</h2><p class="lead">${e(a.lead)}</p>${a.body.map((p) => `<p class="body-copy">${e(p)}</p>`).join("")}<div class="about-focus">${a.strengths.map((item) => `<div class="focus-item"><strong>${e(item[0])}</strong><span>${e(item[1])}</span></div>`).join("")}</div><div class="inline-links">${external(linkedin, "LinkedIn")}<a href="${cvPathForLanguage()}" target="_blank" rel="noopener">${e(t.ui.download)}${icon("download")}</a></div>`;
   } else if (index === 1) {
-    const a = language === "de" ? experienceProfilesDe[0] : t.experience;
+    const a = t.experience;
     const label = language === "de" ? "Berufserfahrung" : "Professional experience";
-    const role = language === "de" ? a.role : "AI Research Engineer";
-    const period = language === "de" ? "Okt. 2025 – Nov. 2026" : "Oct 2025 – Nov 2026";
-    const location = language === "de" ? a.location : "Lalitpur, Nepal · On-site";
-    left = `<div class="running-head"><span>${label}</span></div><div class="nsdevil-intro"><h1 class="career-role-title">${e(role)}</h1><span>${e(period)}</span></div>`;
-    right = `<div class="experience-position"><strong>NSDevil</strong><span>${e(location)} · ${e(period)}</span><h3>${e(role)}</h3></div><ul class="experience-points">${a.highlights.map((item) => `<li><strong>${e(item[0])}</strong><p>${e(item[1])}</p></li>`).join("")}</ul>`;
+    left = `<div class="running-head"><span>${label}</span></div><div class="nsdevil-intro"><h1 class="career-role-title">${e(a.role)}</h1><span>${e(a.period)}</span></div>`;
+    right = `<div class="experience-position"><strong>NSDevil</strong><span>${e(a.location)} · ${e(a.period)}</span><h3>${e(a.role)}</h3></div><ul class="experience-points">${a.highlights.map((item) => `<li><strong>${e(item[0])}</strong><p>${e(item[1])}</p></li>`).join("")}</ul>`;
   } else if (index === 2 || index === 3) {
     let a = index === 2
       ? {
@@ -1407,21 +1585,16 @@ function content(index = current) {
         }
       : {
           name: "Danson Solutions",
-          description: "Applied AI research and software engineering in a hybrid environment.",
-          organization: "Danson Solutions",
           mode: "Hybrid",
           role: "AI/ML Research Intern",
           period: "Nov 2024 – Apr 2025",
-          summary: "AI/ML research internship focused on LLM-based code transformation, model evaluation, prompt engineering, and research reproducibility.",
           highlights: [
-            ["Code translation", "Engineered a PHP-to-Java code-translation pipeline using Meta-LLaMA and GPT-3.5 Turbo to automate cross-language software migration."],
-            ["LLM fine-tuning", "Fine-tuned language models for code-generation tasks and designed structured prompt templates for consistent transformation outputs."],
-            ["Model evaluation", "Evaluated generated code against task requirements and documented experimental findings to compare model-assisted transformation strategies."],
-            ["AI-assisted refactoring", "Investigated code-refactoring workflows using embeddings, syntactic analysis, and model-generated transformation proposals."],
-            ["Research collaboration", "Collaborated with a distributed research team on multimodal datasets, experiment design, and technical documentation."],
+            ["Automated code migration", "Built a PHP-to-Java translation pipeline using Meta Llama and GPT-3.5 Turbo to automate cross-language code migration."],
+            ["Code generation evaluation", "Fine-tuned language models for code generation, designed structured prompts, and evaluated outputs against task requirements."],
+            ["AI-assisted refactoring", "Explored embeddings and syntax analysis for LLM-assisted refactoring and documented findings for a distributed team."],
           ],
         };
-    if (language === "de") a = experienceProfilesDe[index - 1];
+    if (language === "de") a = experienceProfilesDe[index - 2];
     const experienceLabel = language === "de" ? "Berufserfahrung" : "Professional experience";
     left = `<div class="running-head"><span>${experienceLabel}</span></div><div class="nsdevil-intro"><h1 class="career-role-title">${e(a.role)}</h1><span>${e(a.period)}</span></div>`;
     right = `<div class="experience-position"><strong>${e(a.name)}</strong><span>${e(a.mode)} · ${e(a.period)}</span><h3>${e(a.role)}</h3></div><ul class="experience-points">${a.highlights.map((item) => `<li><strong>${e(item[0])}</strong><p>${e(item[1])}</p></li>`).join("")}</ul>`;
@@ -1437,32 +1610,25 @@ function content(index = current) {
     right = `<div class="credentials-panel"><h2>${credentialHeading}</h2><p class="credential-intro">${credentialCopy}</p><div class="credential-list">${credentials.map((c, i) => `<a class="credential" href="https://drive.google.com/file/d/${c[1]}/view" target="_blank" rel="noopener"><span><strong>${e(c[0])}</strong><small>${e(a.credentialNotes[i])}</small></span>${icon("arrow-up-right")}</a>`).join("")}</div></div>`;
   } else if (index >= 5 && index <= 8) {
     const leftPosition = (index - 5) * 2;
-    const localizedProjects = language === "de" ? projectPagesDe : projectPages;
     left = leftPosition === 0
       ? projectsIntroPage()
-      : projectPage(localizedProjects[leftPosition - 1], leftPosition);
-    right = projectPage(localizedProjects[leftPosition], leftPosition + 1);
+      : projectPage(projectPages[leftPosition - 1]);
+    right = projectPage(projectPages[leftPosition]);
   } else if (index === 9) {
     const a = t.skills;
     const expertiseLabel = language === "de" ? "Fachkenntnisse" : "Expertise";
     const expertiseTitle = language === "de" ? "Technische<br>Expertise" : "Technical<br>Expertise";
-    const expertiseCopy = language === "de"
-      ? "Ich arbeite an der Schnittstelle von maschinellem Lernen, Sprachsystemen, Datenplattformen und der technischen Umsetzung zuverlässiger Anwendungen."
-      : "I work across machine learning, language systems, data platforms, and the engineering required to move them into dependable applications.";
     const focusLabel = language === "de" ? "Schwerpunkte" : "Primary focus";
     const toolsHeading = language === "de" ? "Werkzeuge & Technologien" : "Tools & technologies";
     const toolsCopy = language === "de"
       ? "Ein praxisorientierter Werkzeugkasten für Entwicklung, Evaluation, Deployment und Betrieb datengetriebener Anwendungen."
       : "A practical toolkit for developing, evaluating, deploying, and operating data-driven applications.";
-    left = `<div class="running-head"><span>${expertiseLabel}</span></div><div class="section-profile expertise-profile"><h1>${expertiseTitle}</h1><p>${expertiseCopy}</p><div class="section-profile-meta"><strong>${focusLabel}</strong><span>AI/ML · LLMs & RAG · Data Engineering · DevOps</span></div></div>`;
+    left = `<div class="running-head"><span>${expertiseLabel}</span></div><div class="section-profile expertise-profile"><h1>${expertiseTitle}</h1><p>${e(a.intro)}</p><div class="section-profile-meta"><strong>${focusLabel}</strong><span>${e(a.note)}</span></div></div>`;
     right = `<div class="expertise-panel"><h2>${toolsHeading}</h2><p class="section-deck">${toolsCopy}</p><div class="expertise-list">${a.groups.map((group, i) => `<section class="expertise-item"><h3>${e(group)}</h3><p>${e(skillSets[i])}</p></section>`).join("")}</div></div>`;
   } else {
     const a = t.contact;
     const contactLabel = language === "de" ? "Kontakt" : "Contact";
     const contactTitle = language === "de" ? "Lassen Sie uns<br>ins Gespräch kommen." : "Let’s connect.";
-    const contactCopy = language === "de"
-      ? "Ich bin offen für Positionen und Kooperationen in den Bereichen AI/ML, LLM-Anwendungen, Data Engineering und produktionsnahe Softwaresysteme."
-      : "I’m open to opportunities and collaborations involving AI/ML, LLM applications, data engineering, and production-focused software systems.";
     const basedLabel = language === "de" ? "Standort" : "Based in";
     const basedCopy = language === "de" ? "Witten, Deutschland · Offen für Remote- und internationale Arbeit" : "Witten, Germany · Open to remote and international work";
     const contactHeading = language === "de" ? "Kontakt aufnehmen" : "Get in touch";
@@ -1474,10 +1640,10 @@ function content(index = current) {
     const cvText = language === "de" ? "Lebenslauf herunterladen (Deutsch)" : "Download CV (English)";
     const codeLabel = language === "de" ? "Code & Projekte" : "Code & projects";
     const copyText = language === "de" ? "E-Mail-Adresse kopieren" : "Copy email address";
-    left = `<div class="running-head"><span>${contactLabel}</span></div><div class="section-profile contact-profile"><h1>${contactTitle}</h1><p>${contactCopy}</p><div class="section-profile-meta"><strong>${basedLabel}</strong><span>${basedCopy}</span></div></div>`;
+    left = `<div class="running-head"><span>${contactLabel}</span></div><div class="section-profile contact-profile"><h1>${contactTitle}</h1><p>${e(a.intro)}</p><div class="section-profile-meta"><strong>${basedLabel}</strong><span>${basedCopy}</span></div></div>`;
     right = `<div class="contact-panel"><h2>${contactHeading}</h2><p class="section-deck">${contactDeck}</p><div class="contact-list"><a href="mailto:${email}"><span><small>Email</small><strong>${email}</strong></span>${icon("arrow-up-right")}</a><a href="${linkedin}" target="_blank" rel="noopener"><span><small>${profileLabel}</small><strong>LinkedIn / Punam Adhikari</strong></span>${icon("arrow-up-right")}</a><a href="${cvPathForLanguage()}" target="_blank" rel="noopener"><span><small>${cvMeta}</small><strong>${cvText}</strong></span>${icon("download")}</a><a href="${github}" target="_blank" rel="noopener"><span><small>${codeLabel}</small><strong>GitHub / Punam918</strong></span>${icon("arrow-up-right")}</a></div><button class="copy-button" id="copy-email" type="button">${icon("copy")}<span>${copyText}</span></button></div>`;
   }
-  return `<section class="page page-left">${left}${pageFooter(index === 0 ? t.about.current : t.chapters[chapterIndex()], index * 2 + 1)}</section><section class="page page-right">${right}${pageFooter("Punam Adhikari", index * 2 + 2)}</section>`;
+  return `<section class="page page-left">${left}${pageFooter(index === 0 ? t.about.role : t.chapters[chapterIndex()], index * 2 + 1)}</section><section class="page page-right">${right}${pageFooter("Punam Adhikari", index * 2 + 2)}</section>`;
 }
 
 const themeLabels = {

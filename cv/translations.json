@@ -1,164 +1,299 @@
 {
-  "de": {
-    "title": "Lebenslauf",
-    "headings": ["Berufliches Profil", "Berufserfahrung", "Ausbildung", "Projekte", "Technische Kenntnisse", "Zertifikate und Auszeichnungen"],
-    "summary": "Absolventin des Computer Engineering mit praktischer Erfahrung in künstlicher Intelligenz, maschinellem Lernen, Statistik, Data Engineering und Forschung. Fundierte Kenntnisse in Python, SQL und Frameworks für maschinelles Lernen sowie in der Datenverarbeitung. Engagiert in der Lösung komplexer Probleme durch datenbasierte Ansätze.",
-    "jobs": [
-      {"title":"KI-Forschungsingenieurin", "date":"Okt. 2025 – Nov. 2026", "company":"NSDevil", "location":"Vor Ort", "bullets":[
-        "Whisper-, NeMo- und Conformer-basierte Spracherkennungsmodelle für Koreanisch mit KSponSpeech- und Rundfunkdatensätzen angepasst; eine Wortfehlerrate (WER) unter 10 % erreicht.",
-        "Hochwertige koreanische Sprachsynthesesysteme mit ESPnet entwickelt.",
-        "Ein erklärbares KI-System zur automatischen Bewertung koreanischer Aufsätze mit Microservices und LLM-basierter Bewertung anhand von Bewertungsrastern entwickelt.",
-        "HyperCLOVAX-Modelle (3B, 14B) mit SFT und DPO sowie LoRA/QLoRA für mehrere akademische Fachgebiete angepasst.",
-        "Transformer- und multimodale Modelle auf entfernten GPU-Servern mit CI/CD-Pipelines trainiert und bereitgestellt.",
-        "Ein produktionsreifes multimodales RAG-System konzipiert und bereitgestellt; die fachspezifische Suchgenauigkeit verbessert und die Latenz durch optimierte Indexierung und Caching reduziert."
-      ]},
-      {"title":"Softwareentwicklerin I", "date":"Juni 2025 – Okt. 2025", "company":"Techkraft Inc. (Abacus Insights)", "location":"Vor Ort", "bullets":[
-        "NLP-Verfahren zur automatisierten Datenextraktion aus PDFs im US-Gesundheitswesen eingesetzt und Genauigkeit sowie Effizienz der Informationsgewinnung verbessert.",
-        "ETL- und Datenpipelines mit Databricks, Snowflake, Python, PySpark und SQL konzipiert, entwickelt und gepflegt.",
-        "Datenbestände in US-Gesundheitsdatenumgebungen hinsichtlich Qualität, Leistung und Zuverlässigkeit optimiert.",
-        "Pipelines überwacht und Fehler behoben, um eine unterbrechungsfreie Datenbereitstellung sicherzustellen.",
-        "Mit fachübergreifenden Beteiligten zusammengearbeitet, um Kundenanforderungen in skalierbare Datenlösungen zu überführen.",
-        "In agilen Arbeitsumgebungen mit klarer Kommunikation zwischen Entwicklungsteams gearbeitet."
-      ]},
-      {"title":"Forschungspraktikantin KI/ML", "date":"Nov. 2024 – Apr. 2025", "company":"Danson Solutions", "location":"Hybrid", "bullets":[
-        "Eine Codeübersetzungspipeline mit Meta-LLaMA und GPT-3.5 Turbo zur Automatisierung der Migration von PHP nach Java entwickelt.",
-        "Große Sprachmodelle für Codegenerierungsaufgaben unter Einsatz von Prompt Engineering angepasst und evaluiert.",
-        "KI-gestütztes Code-Refactoring mithilfe von Embeddings und syntaktischer Analyse untersucht.",
-        "Mit einem räumlich verteilten Forschungsteam an multimodalen Datensätzen gearbeitet und Versuchsergebnisse dokumentiert."
-      ]}
-    ],
-    "education": [
-      {"title":"M.Sc. Data Science", "date":"Okt. 2026 – heute", "company":"TU Dortmund University", "location":"Dortmund, Deutschland"},
-      {"title":"Bachelor in Computer Engineering", "date":"Mai 2021 – Juni 2025", "company":"Pulchowk Engineering Campus", "location":"Kathmandu, Nepal"},
-      {"title":"Higher Secondary (+2), naturwissenschaftlicher Zweig", "date":"2018 – 2020", "company":"Satyawati Secondary School", "location":"Tanahun, Nepal"}
-    ],
-    "projects": [
-      {"title":"KI-gestütztes System zur Online-Prüfungsaufsicht", "url":"https://github.com/Punam918/Web_Based_Proctoring", "stack":"Python, OpenCV, YOLO, Dlib, Scikit-learn, CNN", "bullets":[
-        "Ein Echtzeitsystem zur Prüfungsaufsicht mit Webcam-Video und Computer-Vision-Modellen entwickelt.",
-        "Sieben Module für Personen- und Objekterkennung, Gesichtserkennung und -verifikation, Täuschungserkennung sowie Blick- und Mundanalyse implementiert.",
-        "YOLO zur Erkennung unerlaubter Gegenstände und mehrerer Personen sowie OpenCV SSD zur Gesichtserkennung eingesetzt; Benutzer mit Dlibs ResNet50 und 128-dimensionalen Embeddings verifiziert.",
-        "Gefälschte Gesichtsdarstellungen mit YCrCb- und Luv-Histogrammen sowie ExtraTreesClassifier erkannt.",
-        "Blickrichtung über die Eye Tracking Ratio (ETR) aus 68 Gesichtsmarkierungen verfolgt; Sprechen anhand der Lip Aspect Ratio (LAR) und einer Bildpufferlogik erkannt.",
-        "Ein schlankes CNN zur Schätzung der Kopfhaltung trainiert und einen mittleren absoluten Fehler von 10,79° auf dem BIWI-Datensatz erreicht.",
-        "Alle Module in einer Pipeline mit Live-Warnungen integriert und für einen Betrieb unter 30 Bildern pro Sekunde auf leistungsschwächeren Geräten optimiert."
-      ]},
-      {"title":"Vorhersage von Flugpreisen", "stack":"Python, NumPy, Pandas, Matplotlib, Seaborn, Scikit-learn", "bullets":[
-        "Ein Modell zur Flugpreisvorhersage auf Basis von 11.000 Datensätzen und 11 Merkmalen entwickelt.",
-        "Verrauschte, inkonsistente Daten mit gemischten Datentypen umfassend mit Pandas und NumPy bereinigt.",
-        "Erweiterte Vorverarbeitung und Feature Engineering mit scikit-learn-Pipelines, FeatureUnion und ColumnTransformer umgesetzt.",
-        "Ein XGBoost-Modell trainiert und als Flask-Webanwendung auf Render bereitgestellt."
-      ]},
-      {"title":"Mehrklassenklassifikation von Hirntumoren", "url":"https://github.com/Punam918/BrainCognize", "stack":"Python, TensorFlow, CNN, Transfer Learning", "bullets":[
-        "Ein Deep-Learning-Modell zur Klassifikation von Gliomen, Meningeomen, Hypophysentumoren und tumorfreien Befunden anhand von 7.023 MRT-Bildern entwickelt.",
-        "Ein eigenes CNN mit zehn Schichten (97 % Genauigkeit) und ein VGG-16-Modell mit Transfer Learning (91 % Genauigkeit) mit TensorFlow/Keras entwickelt und verglichen.",
-        "Bildgrößenanpassung, Normalisierung und Label-Encoding durchgeführt; Modelle mit Softmax-Aktivierung und den Optimierern Adam und SGD trainiert.",
-        "Callbacks wie ModelCheckpoint und CSVLogger zur effizienten Trainingsüberwachung eingesetzt.",
-        "Modelle anhand von Genauigkeit, F1-Score, Konfusionsmatrix und ROC-Kurven evaluiert; das eigene CNN übertraf VGG-16.",
-        "Das CNN über eine Flutter-App mit Django-Backend für klinische Inferenz in Echtzeit bereitgestellt."
-      ]},
-      {"title":"BankLoanAnalysis", "stack":"PySpark, Databricks, Power BI, Airflow, Azure Data Factory", "bullets":[
-        "ETL-Pipelines mit Azure Data Factory konzipiert und orchestriert, um Daten automatisiert aus Quellsystemen in einen cloudbasierten Data Lake zu übernehmen.",
-        "DAGs in Apache Airflow zur Planung und Überwachung von PySpark-Jobs implementiert und zuverlässige Datentransformationsabläufe sichergestellt.",
-        "Interaktive Power-BI-Dashboards zur Darstellung von Kreditbewilligungstrends, Kundensegmenten und Kreditrisikomustern entwickelt.",
-        "Databricks und PySpark zur Bereinigung, Transformation und Merkmalsaufbereitung großer Datenmengen für modellfertige Datensätze eingesetzt."
-      ]}
-    ],
-    "skills": [
-      ["Programmiersprachen", "Python, SQL, Unix-/Linux-Skripting, Java, Shell-Skripting"],
-      ["Datenbanken und SQL", "PostgreSQL, MySQL, Oracle, MongoDB, komplexe Abfragen"],
-      ["Datenanalyse und Visualisierung", "Pandas, NumPy, Matplotlib, Seaborn, statistische Analyse, explorative Datenanalyse (EDA), Power BI, Tableau"],
-      ["Big Data und ETL-Werkzeuge", "Airflow, Apache Spark, PySpark, Hadoop-ETL-Pipelines, Databricks, Kafka, Apache Lambda, AWS S3, Amazon Redshift, Azure Data Factory, Azure Synapse Analytics, ADLS Gen2 Storage, Snowflake"],
-      ["Maschinelles Lernen und KI", "Scikit-learn, TensorFlow, PyTorch, Keras, Modellvalidierung, Deep Learning"],
-      ["Weitere Kenntnisse", "Git, API-Entwicklung mit FastAPI, Docker"]
-    ],
-    "certifications": [
-      ["IGDTUW – Sommerpraktikum in Computer Vision und Deep Learning", "Nominiert und ausgewählt, den Pulchowk Campus (IOE) in einem internationalen akademischen Praktikum zu vertreten. Schwerpunkt: fortgeschrittene Themen in Computer Vision und Deep Learning; gemeinsame Forschung mit Studierenden und Lehrenden führender Einrichtungen."],
-      ["Machine Learning Specialization", "Andrew Ngs umfassende Spezialisierung zu überwachten und unüberwachten Lernalgorithmen auf Coursera abgeschlossen."],
-      ["HackerRank SQL Certificates", "SQL-Zertifikate der Stufen Intermediate und Advanced erworben und Kenntnisse komplexer Abfragen nachgewiesen."],
-      ["AWS Academy Data Engineering Certificate", "AWS-Programm zu cloudbasierter Datenverarbeitung und Datenanalyse abgeschlossen."],
-      ["Fuse Machines AI Fellowship", "Für ein wettbewerbliches Fellowship-Programm ausgewählt, das technische Exzellenz und Entwicklungspotenzial würdigt."],
-      ["IBM Data Engineering Specialization", "IBM-Spezialisierung abgeschlossen und Kenntnisse in SQL, ETL, Pipelines, Airflow, Kafka und Cloud-Datenbanken erworben."]
-    ]
-  },
-  "fr": {
-    "title": "Curriculum vitæ",
-    "headings": ["Profil professionnel", "Expérience professionnelle", "Formation", "Projets", "Compétences techniques", "Certifications et distinctions"],
-    "summary": "Diplômée en ingénierie informatique, avec une expérience pratique en intelligence artificielle, apprentissage automatique, statistiques, ingénierie des données et recherche. Maîtrise de Python, SQL et des frameworks d’apprentissage automatique, avec de solides compétences en traitement des données. Motivée par la résolution de problèmes complexes grâce à des solutions fondées sur les données.",
-    "jobs": [
-      {"title":"Ingénieure de recherche en IA", "date":"Oct. 2025 – nov. 2026", "company":"NSDevil", "location":"Sur site", "bullets":[
-        "Adaptation de modèles de reconnaissance vocale coréenne fondés sur Whisper, NeMo et Conformer, avec KSponSpeech et des données de diffusion audiovisuelle ; taux d’erreur sur les mots (WER) inférieur à 10 %.",
-        "Développement de systèmes de synthèse vocale coréenne de haute qualité avec ESPnet.",
-        "Création d’un système explicable de notation automatique de dissertations coréennes, fondé sur des microservices et une évaluation par LLM selon des grilles de critères.",
-        "Adaptation de modèles HyperCLOVAX (3B, 14B) par SFT et DPO avec LoRA/QLoRA dans plusieurs disciplines académiques.",
-        "Entraînement et déploiement de modèles Transformer et multimodaux sur des serveurs GPU distants avec des pipelines CI/CD.",
-        "Conception et déploiement d’un système RAG multimodal de niveau production ; amélioration de la précision de recherche spécialisée et réduction de la latence par optimisation de l’indexation et du cache."
-      ]},
-      {"title":"Ingénieure logiciel I", "date":"Avr. 2025 – oct. 2025", "company":"Techkraft Inc. (Abacus Insights)", "location":"Sur site", "bullets":[
-        "Application de techniques de NLP à l’extraction automatique de données PDF dans le secteur de la santé aux États-Unis, pour améliorer la précision et l’efficacité de la recherche d’information.",
-        "Conception, développement et maintenance de pipelines ETL et de données avec Databricks, Snowflake, Python, PySpark et SQL.",
-        "Optimisation de la qualité, des performances et de la fiabilité des données dans des environnements de santé américains.",
-        "Supervision et dépannage des pipelines afin d’assurer une distribution continue des données.",
-        "Collaboration avec des parties prenantes de différentes fonctions pour traduire les besoins clients en solutions de données évolutives.",
-        "Travail en environnement agile, avec une communication claire entre les équipes d’ingénierie."
-      ]},
-      {"title":"Stagiaire en recherche IA/ML", "date":"Nov. 2024 – avr. 2025", "company":"Danson Solutions", "location":"Hybride", "bullets":[
-        "Développement d’un pipeline de traduction de code avec Meta-LLaMA et GPT-3.5 Turbo pour automatiser la migration de PHP vers Java.",
-        "Adaptation et évaluation de grands modèles de langage pour la génération de code, à l’aide de techniques d’ingénierie des prompts.",
-        "Exploration du refactoring de code assisté par IA au moyen d’embeddings et d’analyses syntaxiques.",
-        "Collaboration à distance avec une équipe de recherche sur des jeux de données multimodaux et documentation des résultats expérimentaux."
-      ]}
-    ],
-    "education": [
-      {"title":"Master en science des données", "date":"Oct. 2026 – aujourd’hui", "company":"Université technique de Dortmund", "location":"Dortmund, Allemagne"},
-      {"title":"Bachelor en ingénierie informatique", "date":"Mai 2021 – juin 2025", "company":"Pulchowk Engineering Campus", "location":"Katmandou, Népal"},
-      {"title":"Higher Secondary (+2), filière scientifique", "date":"2018 – 2020", "company":"Satyawati Secondary School", "location":"Tanahun, Népal"}
-    ],
-    "projects": [
-      {"title":"Surveillance d’examens en ligne assistée par IA", "url":"https://github.com/Punam918/Web_Based_Proctoring", "stack":"Python, OpenCV, YOLO, Dlib, Scikit-learn, CNN", "bullets":[
-        "Développement d’un système de surveillance en temps réel à partir de vidéos webcam et de modèles de vision par ordinateur.",
-        "Implémentation de sept modules : détection de personnes et d’objets, détection et vérification de visages, détection d’usurpation, analyse du regard et de la bouche.",
-        "Utilisation de YOLO pour détecter les objets interdits et les personnes multiples, d’OpenCV SSD pour les visages et du ResNet50 de Dlib avec embeddings à 128 dimensions pour vérifier l’identité.",
-        "Détection de faux visages à l’aide d’histogrammes YCrCb et Luv et d’ExtraTreesClassifier.",
-        "Suivi du regard par Eye Tracking Ratio (ETR) à partir de 68 repères faciaux ; détection de la parole par Lip Aspect Ratio (LAR) et une logique de tampon d’images.",
-        "Entraînement d’un CNN léger d’estimation de la pose de tête, avec une erreur absolue moyenne de 10,79° sur le jeu de données BIWI.",
-        "Intégration des modules dans un pipeline avec alertes en direct, optimisé pour fonctionner à moins de 30 images par seconde sur des machines peu puissantes."
-      ]},
-      {"title":"Prédiction des tarifs aériens", "stack":"Python, NumPy, Pandas, Matplotlib, Seaborn, Scikit-learn", "bullets":[
-        "Création d’un modèle de prédiction des prix de vol à partir d’un jeu de données de 11 000 lignes et 11 variables.",
-        "Nettoyage approfondi de données bruitées, incohérentes et de types mixtes avec Pandas et NumPy.",
-        "Prétraitement avancé et ingénierie des variables avec les pipelines scikit-learn, FeatureUnion et ColumnTransformer.",
-        "Entraînement et déploiement d’un modèle XGBoost sous forme d’application web Flask sur Render."
-      ]},
-      {"title":"Classification multiclasse des tumeurs cérébrales", "url":"https://github.com/Punam918/BrainCognize", "stack":"Python, TensorFlow, CNN, apprentissage par transfert", "bullets":[
-        "Développement d’un modèle d’apprentissage profond pour classer les gliomes, méningiomes, tumeurs hypophysaires et cas sans tumeur à partir de 7 023 images IRM.",
-        "Création et comparaison d’un CNN personnalisé à dix couches (97 % de précision) et d’un modèle VGG-16 par transfert (91 % de précision) avec TensorFlow/Keras.",
-        "Redimensionnement des images, normalisation et encodage des étiquettes ; entraînement avec activation Softmax et optimiseurs Adam et SGD.",
-        "Utilisation de callbacks tels que ModelCheckpoint et CSVLogger pour un suivi efficace de l’entraînement.",
-        "Évaluation par précision, score F1, matrice de confusion et courbes ROC ; le CNN personnalisé a surpassé VGG-16.",
-        "Déploiement du CNN dans une application mobile Flutter intégrée à un backend Django pour l’inférence clinique en temps réel."
-      ]},
-      {"title":"BankLoanAnalysis", "stack":"PySpark, Databricks, Power BI, Airflow, Azure Data Factory", "bullets":[
-        "Conception et orchestration de pipelines ETL avec Azure Data Factory pour automatiser l’ingestion des systèmes sources vers un lac de données cloud.",
-        "Implémentation de DAG dans Apache Airflow pour planifier et superviser les tâches PySpark et fiabiliser les transformations de données.",
-        "Création de tableaux de bord Power BI interactifs pour visualiser les tendances d’approbation de prêts, la segmentation client et les profils de risque de crédit.",
-        "Utilisation de Databricks et PySpark pour le nettoyage, la transformation et l’ingénierie des variables à grande échelle, afin de préparer les données pour la modélisation."
-      ]}
-    ],
-    "skills": [
-      ["Langages de programmation", "Python, SQL, scripts Unix/Linux, Java, scripts shell"],
-      ["Bases de données et SQL", "PostgreSQL, MySQL, Oracle, MongoDB, requêtes complexes"],
-      ["Analyse et visualisation des données", "Pandas, NumPy, Matplotlib, Seaborn, analyse statistique, analyse exploratoire des données (EDA), Power BI, Tableau"],
-      ["Big Data et outils ETL", "Airflow, Apache Spark, PySpark, pipelines ETL Hadoop, Databricks, Kafka, Apache Lambda, AWS S3, Amazon Redshift, Azure Data Factory, Azure Synapse Analytics, ADLS Gen2 Storage, Snowflake"],
-      ["Apprentissage automatique et IA", "Scikit-learn, TensorFlow, PyTorch, Keras, validation de modèles, apprentissage profond"],
-      ["Autres compétences", "Git, développement d’API avec FastAPI, Docker"]
-    ],
-    "certifications": [
-      ["IGDTUW – Stage d’été en vision par ordinateur et apprentissage profond", "Nommée et sélectionnée pour représenter Pulchowk Campus (IOE) dans un stage universitaire international consacré à des sujets avancés de vision par ordinateur et d’apprentissage profond ; participation à des recherches collaboratives avec des étudiants et enseignants d’établissements de premier plan."],
-      ["Machine Learning Specialization", "Spécialisation complète d’Andrew Ng sur Coursera, couvrant les algorithmes d’apprentissage supervisé et non supervisé."],
-      ["HackerRank SQL Certificates", "Obtention des certifications SQL Intermediate et Advanced, attestant la maîtrise de requêtes complexes."],
-      ["AWS Academy Data Engineering Certificate", "Programme AWS d’ingénierie des données achevé, portant sur le traitement et l’analyse des données dans le cloud."],
-      ["Fuse Machines AI Fellowship", "Sélection pour un programme de bourse compétitif reconnaissant l’excellence technique et le potentiel."],
-      ["IBM Data Engineering Specialization", "Spécialisation IBM achevée ; acquisition de connaissances en SQL, ETL, pipelines, Airflow, Kafka et bases de données cloud."]
-    ]
+  "projects": [
+    {
+      "title": "MCP Newsletter Studio",
+      "url": "https://github.com/Punam918/MCP_Newsletter_Studio",
+      "stack": "Python, FastAPI, Model Context Protocol (MCP), Ollama, SQLite, Docker",
+      "description": {
+        "en": "Built a weekly newsletter workflow with nine MCP integrations for editorial context and public sources. Normalized and deduplicated evidence, generated cited drafts with local or hosted LLMs, and validated HTML and EML exports for human approval.",
+        "de": "Einen wöchentlichen Newsletter-Workflow mit neun MCP-Integrationen für redaktionellen Kontext und öffentliche Quellen entwickelt. Belege vereinheitlicht und dedupliziert, Entwürfe mit lokalen oder gehosteten LLMs erstellt und HTML- und EML-Exporte zur Freigabe validiert.",
+        "fr": "Développement d’un flux de production de newsletter avec neuf intégrations MCP pour le contexte éditorial et les sources publiques. Normalisation des sources, génération de brouillons avec des LLM locaux ou hébergés et validation des exports HTML et EML avant approbation."
+      }
+    },
+    {
+      "title": "DevPilot",
+      "url": "https://github.com/Punam918/Dev-Pilot",
+      "stack": "Python, MCP, Qwen, FastAPI, pytest, Docker, OpenTelemetry",
+      "description": {
+        "en": "Built an AI debugging tool that investigates Python test failures with MCP tools and proposes fixes for human approval. Compared pytest results before and after changes in isolated workspaces and exported patches, traces, and test evidence.",
+        "de": "Ein KI-Debugging-Tool entwickelt, das fehlgeschlagene Python-Tests mit MCP-Werkzeugen untersucht und Änderungen zur Freigabe vorschlägt. pytest-Ergebnisse vor und nach Änderungen in isolierten Arbeitskopien verglichen und Patches, Traces und Prüfergebnisse exportiert.",
+        "fr": "Développement d’un outil de débogage qui analyse les échecs de tests Python via MCP et propose des corrections à approuver. Comparaison des résultats pytest avant et après modification dans des espaces isolés, avec export des correctifs et des preuves."
+      }
+    },
+    {
+      "title": "VerityLake",
+      "url": "https://github.com/Punam918/VerityLake",
+      "stack": "Airflow, DuckDB, Delta Lake, MinIO, Chroma, Ollama, FastAPI",
+      "description": {
+        "en": "Orchestrated ingestion, Bronze/Silver/Gold transformations, and embeddings in Airflow. Added data quality and vector checks before publishing, rollback to validated releases, and a FastAPI service that returns answers with verified source citations.",
+        "de": "Datenaufnahme, Bronze-/Silver-/Gold-Transformationen und Embeddings mit Airflow orchestriert. Datenqualitäts- und Vektorprüfungen vor der Veröffentlichung, Rollbacks auf validierte Releases und Antworten mit geprüften Quellenbelegen über FastAPI umgesetzt.",
+        "fr": "Orchestration de l’ingestion, des transformations Bronze/Silver/Gold et des embeddings avec Airflow. Contrôles de qualité et des vecteurs avant publication, retour à des versions validées et réponses avec citations vérifiées via FastAPI."
+      }
+    },
+    {
+      "title": "AdventureWorks Data Engineering",
+      "url": "https://github.com/Punam918/Adventurework_dataengineering",
+      "stack": "Azure Data Factory, ADLS Gen2, Databricks, PySpark, Synapse SQL, Power BI",
+      "description": {
+        "en": "Built a parameterized Azure Data Factory pipeline to ingest CSVs into ADLS Gen2. Transformed data with PySpark in Databricks, modeled reporting tables in serverless Synapse SQL, and connected six curated datasets to Power BI.",
+        "de": "Eine parametrisierte Azure-Data-Factory-Pipeline für CSV-Dateien in ADLS Gen2 entwickelt. Daten mit PySpark in Databricks transformiert, Berichtstabellen in Serverless Synapse SQL modelliert und sechs aufbereitete Datensätze an Power BI angebunden.",
+        "fr": "Création d’un pipeline Azure Data Factory paramétré pour charger des CSV dans ADLS Gen2. Transformation avec PySpark dans Databricks, modélisation de tables dans Synapse SQL serverless et connexion de six jeux de données à Power BI."
+      }
+    },
+    {
+      "title": "CiteMind-AI-RAGOps",
+      "url": "https://github.com/Punam918/CiteMind-AI-RAGOps",
+      "stack": "Python, LangGraph, Qdrant, FastAPI, React, Docker, Kubernetes, Prometheus",
+      "description": {
+        "en": "Built a document assistant with hybrid retrieval, cross-encoder reranking, and streaming answers linked to source passages. Added evaluation with DeepEval, Kubernetes deployment configuration, and Prometheus monitoring.",
+        "de": "Einen Dokumentenassistenten mit hybrider Suche, Cross-Encoder-Reranking und gestreamten Antworten mit Quellenbelegen entwickelt. Evaluation mit DeepEval, Kubernetes-Konfiguration und Prometheus-Monitoring ergänzt.",
+        "fr": "Développement d’un assistant documentaire avec recherche hybride, reclassement par cross-encoder et réponses en streaming reliées aux sources. Ajout d’évaluations DeepEval, d’une configuration Kubernetes et du suivi Prometheus."
+      }
+    },
+    {
+      "title": "LinguaVoice",
+      "url": "https://github.com/Punam918/Lingua_Voice",
+      "stack": "Whisper, XTTS-v2, MMS, Docker",
+      "description": {
+        "en": "Built a five-language speech recognition and synthesis platform with browser recording, voice controls, training pipelines, and word and character error-rate evaluation.",
+        "de": "Eine Plattform für Spracherkennung und Sprachsynthese in fünf Sprachen entwickelt, mit Browser-Aufnahme, Stimmsteuerung, Trainingspipelines und Evaluation der Wort- und Zeichenfehlerraten.",
+        "fr": "Création d’une plateforme de reconnaissance et de synthèse vocale dans cinq langues, avec enregistrement dans le navigateur, réglages de la voix, pipelines d’entraînement et mesure des taux d’erreur."
+      }
+    }
+  ],
+  "certifications": [
+    "Hugging Face Agents Course · Hugging Face",
+    "Model Context Protocol: Advanced Topics · Anthropic",
+    "IBM Data Engineering Specialization · IBM",
+    "AWS Academy Data Engineering Certificate · AWS Academy",
+    "SQL Certificates – Intermediate & Advanced · HackerRank",
+    "Machine Learning Specialization · Andrew Ng / Coursera"
+  ],
+  "editions": {
+    "en": {
+      "title": "CV",
+      "role": "AI Engineer",
+      "focus": "Applied AI, Agent Automation & Data Engineering",
+      "location": "Witten, Germany",
+      "headings": {
+        "experience": "Professional experience",
+        "education": "Education",
+        "skills": "Technical skills",
+        "projects": "Selected projects",
+        "training": "Fellowships & training",
+        "certifications": "Certifications",
+        "volunteering": "Volunteering & community engagement",
+        "languages": "Languages"
+      },
+      "summary": "AI Engineer and M.Sc. Data Science student at TU Dortmund University. Experience building LLM applications, MCP agent workflows, and cloud ETL pipelines, including automated assessment and multimodal retrieval at NSDevil and healthcare data engineering at Abacus Insights.",
+      "jobs": [
+        {
+          "title": "AI Engineer",
+          "company": "NSDevil",
+          "date": "Oct 2025 – Nov 2026",
+          "location": "Lalitpur, Nepal · On-site",
+          "bullets": [
+            "Built a microservice-based workflow to score Korean essays with LLM rubrics and generate structured, explainable feedback.",
+            "Deployed multimodal RAG and Transformer models to remote GPUs with CI/CD and optimized indexing and caching for faster retrieval.",
+            "Fine-tuned Whisper, NeMo, and Conformer-based ASR models to under 10% word error rate and built Korean speech synthesis with ESPnet.",
+            "Adapted HyperCLOVAX 3B and 14B for academic domains with supervised fine-tuning, DPO, LoRA, and QLoRA."
+          ]
+        },
+        {
+          "title": "Software Engineer I",
+          "company": "Abacus Insights",
+          "date": "Jun 2025 – Oct 2025",
+          "location": "On-site",
+          "bullets": [
+            "Built and maintained healthcare ETL pipelines using Databricks, Snowflake, Python, PySpark, and SQL.",
+            "Automated data extraction from US healthcare PDFs with NLP to improve information retrieval.",
+            "Monitored and troubleshot pipelines, optimized data quality and performance, and translated stakeholder requirements into data solutions."
+          ]
+        },
+        {
+          "title": "AI/ML Research Intern",
+          "company": "Danson Solutions",
+          "date": "Nov 2024 – Apr 2025",
+          "location": "Hybrid",
+          "bullets": [
+            "Built a PHP-to-Java code translation pipeline with Meta Llama and GPT-3.5 Turbo to automate code migration.",
+            "Fine-tuned LLMs, designed structured prompts, and evaluated generated code against task requirements.",
+            "Explored embeddings and syntax analysis for AI-assisted refactoring and documented findings for a distributed team."
+          ]
+        }
+      ],
+      "education": [
+        { "title": "M.Sc. Data Science", "company": "TU Dortmund University", "date": "Oct 2026 – Present", "location": "Dortmund, Germany" },
+        { "title": "Bachelor’s in Computer Engineering", "company": "Pulchowk Engineering Campus", "date": "May 2021 – Jun 2025", "location": "Kathmandu, Nepal" },
+        { "title": "Higher Secondary (+2 Science)", "company": "Satyawati Secondary School", "date": "2018 – 2020", "location": "Tanahun, Nepal" }
+      ],
+      "skills": [
+        ["Languages", "Python, SQL, Java, Bash/Linux"],
+        ["AI agents & LLMs", "MCP, LangGraph, Ollama, RAG, Qdrant, hybrid retrieval, reranking, model evaluation"],
+        ["Data engineering & BI", "PySpark, Airflow, Databricks, Snowflake, Kafka, Delta Lake, DuckDB, Azure Data Factory, ADLS Gen2, Synapse SQL, Power BI, Tableau"],
+        ["APIs & deployment", "FastAPI, Docker, Kubernetes, CI/CD, Git, Prometheus, OpenTelemetry, AWS S3"],
+        ["ML & speech", "PyTorch, TensorFlow, Scikit-learn, Transformers, Whisper, NeMo, ESPnet, LoRA, QLoRA"],
+        ["Databases", "PostgreSQL, MySQL, Oracle, MongoDB"]
+      ],
+      "training": [
+        ["Computer Vision & Deep Learning Summer Internship · IGDTUW", "Selected to represent Pulchowk Campus (IOE) in an international internship focused on computer vision, deep learning, and collaborative research."],
+        ["AI Fellowship · Fuse Machines", "Selected for a competitive fellowship in artificial intelligence."]
+      ],
+      "volunteering": [
+        "Volunteered in Nepal Red Cross blood donation programmes and supported cultural events.",
+        "Hosted a Nepal Scouts conference and helped deliver the conference programme."
+      ],
+      "languages": ["Nepali (native)", "English (C1)", "German (B1, ongoing study)"]
+    },
+    "de": {
+      "title": "Lebenslauf",
+      "role": "KI-Ingenieurin",
+      "focus": "Angewandte KI, KI-Agenten & Data Engineering",
+      "location": "Witten, Deutschland",
+      "headings": {
+        "experience": "Berufserfahrung",
+        "education": "Ausbildung",
+        "skills": "Technische Kenntnisse",
+        "projects": "Ausgewählte Projekte",
+        "training": "Stipendien & Weiterbildungen",
+        "certifications": "Zertifikate",
+        "volunteering": "Ehrenamt & gesellschaftliches Engagement",
+        "languages": "Sprachen"
+      },
+      "summary": "KI-Ingenieurin und Masterstudentin im Studiengang Data Science an der TU Dortmund. Erfahrung mit LLM-Anwendungen, MCP-gestützten Agenten und Cloud-ETL-Pipelines, darunter automatisierte Aufsatzbewertung und multimodale Suche bei NSDevil sowie Data Engineering für Gesundheitsdaten bei Abacus Insights.",
+      "jobs": [
+        {
+          "title": "KI-Ingenieurin",
+          "company": "NSDevil",
+          "date": "Okt. 2025 – Nov. 2026",
+          "location": "Lalitpur, Nepal · Vor Ort",
+          "bullets": [
+            "Einen Microservice-Workflow entwickelt, der koreanische Aufsätze anhand von Bewertungsrastern mit LLMs auswertet und nachvollziehbares Feedback liefert.",
+            "Multimodales RAG und Transformer-Modelle per CI/CD auf entfernten GPU-Servern bereitgestellt und Indexierung und Caching für die Suche optimiert.",
+            "Whisper-, NeMo- und Conformer-basierte Modelle auf eine Wortfehlerrate unter 10 % gebracht und koreanische Sprachsynthese mit ESPnet entwickelt.",
+            "HyperCLOVAX 3B und 14B mit überwachtem Fine-Tuning, DPO, LoRA und QLoRA für akademische Fachgebiete angepasst."
+          ]
+        },
+        {
+          "title": "Softwareentwicklerin I",
+          "company": "Abacus Insights",
+          "date": "Juni 2025 – Okt. 2025",
+          "location": "Vor Ort",
+          "bullets": [
+            "ETL-Pipelines für Gesundheitsdaten mit Databricks, Snowflake, Python, PySpark und SQL entwickelt und betreut.",
+            "Daten aus PDFs des US-Gesundheitswesens automatisiert mit NLP extrahiert und den Informationsabruf verbessert.",
+            "Pipelines überwacht, Fehler behoben, Datenqualität und Performance verbessert und fachliche Anforderungen in Datenlösungen umgesetzt."
+          ]
+        },
+        {
+          "title": "KI/ML-Forschungspraktikantin",
+          "company": "Danson Solutions",
+          "date": "Nov. 2024 – Apr. 2025",
+          "location": "Hybrid",
+          "bullets": [
+            "Eine Pipeline für die automatisierte Migration von PHP nach Java mit Meta Llama und GPT-3.5 Turbo entwickelt.",
+            "LLMs angepasst, strukturierte Prompts erstellt und generierten Code anhand der Aufgabenanforderungen bewertet.",
+            "Embeddings und Syntaxanalyse für KI-gestütztes Refactoring untersucht und Ergebnisse für das Team dokumentiert."
+          ]
+        }
+      ],
+      "education": [
+        { "title": "M.Sc. Data Science", "company": "TU Dortmund", "date": "Okt. 2026 – heute", "location": "Dortmund, Deutschland" },
+        { "title": "Bachelor in Computer Engineering", "company": "Pulchowk Engineering Campus", "date": "Mai 2021 – Juni 2025", "location": "Kathmandu, Nepal" },
+        { "title": "Sekundarstufe II (+2 Naturwissenschaften)", "company": "Satyawati Secondary School", "date": "2018 – 2020", "location": "Tanahun, Nepal" }
+      ],
+      "skills": [
+        ["Programmiersprachen", "Python, SQL, Java, Bash/Linux"],
+        ["KI-Agenten & LLMs", "MCP, LangGraph, Ollama, RAG, Qdrant, hybride Suche, Reranking, Modellevaluation"],
+        ["Data Engineering & BI", "PySpark, Airflow, Databricks, Snowflake, Kafka, Delta Lake, DuckDB, Azure Data Factory, ADLS Gen2, Synapse SQL, Power BI, Tableau"],
+        ["APIs & Deployment", "FastAPI, Docker, Kubernetes, CI/CD, Git, Prometheus, OpenTelemetry, AWS S3"],
+        ["ML & Sprach-KI", "PyTorch, TensorFlow, Scikit-learn, Transformers, Whisper, NeMo, ESPnet, LoRA, QLoRA"],
+        ["Datenbanken", "PostgreSQL, MySQL, Oracle, MongoDB"]
+      ],
+      "training": [
+        ["Sommerpraktikum in Computer Vision & Deep Learning · IGDTUW", "Als Vertreterin des Pulchowk Campus (IOE) für ein internationales Praktikum in Computer Vision, Deep Learning und gemeinsamer Forschung ausgewählt."],
+        ["KI-Fellowship · Fuse Machines", "Für ein kompetitives Fellowship in künstlicher Intelligenz ausgewählt."]
+      ],
+      "volunteering": [
+        "Bei Blutspendeaktionen des Nepal Red Cross mitgewirkt und kulturelle Veranstaltungen unterstützt.",
+        "Eine Konferenz der Nepal Scouts moderiert und an der Durchführung des Programms mitgewirkt."
+      ],
+      "languages": ["Nepali (Muttersprache)", "Englisch (C1)", "Deutsch (B1, laufender Spracherwerb)"]
+    },
+    "fr": {
+      "title": "Curriculum vitæ",
+      "role": "Ingénieure IA",
+      "focus": "IA appliquée, agents IA et ingénierie des données",
+      "location": "Witten, Allemagne",
+      "headings": {
+        "experience": "Expérience professionnelle",
+        "education": "Formation",
+        "skills": "Compétences techniques",
+        "projects": "Projets sélectionnés",
+        "training": "Bourses et formations",
+        "certifications": "Certifications",
+        "volunteering": "Bénévolat et engagement associatif",
+        "languages": "Langues"
+      },
+      "summary": "Ingénieure IA et étudiante en master Data Science à la TU Dortmund. Expérience en applications LLM, automatisation avec MCP et pipelines ETL cloud, notamment pour l’évaluation de textes et la recherche multimodale chez NSDevil et les données de santé chez Abacus Insights.",
+      "jobs": [
+        {
+          "title": "Ingénieure IA",
+          "company": "NSDevil",
+          "date": "Oct. 2025 – nov. 2026",
+          "location": "Lalitpur, Népal · Sur site",
+          "bullets": [
+            "Développement de microservices utilisant des LLM et des grilles d’évaluation pour noter des dissertations en coréen et fournir des retours structurés.",
+            "Déploiement de RAG multimodal et de modèles Transformer sur des GPU distants via CI/CD. Optimisation de l’indexation et du cache pour la recherche.",
+            "Adaptation de Whisper, NeMo et Conformer avec un taux d’erreur sur les mots inférieur à 10 % et développement de la synthèse vocale coréenne avec ESPnet.",
+            "Adaptation de HyperCLOVAX 3B et 14B à des domaines académiques avec SFT, DPO, LoRA et QLoRA."
+          ]
+        },
+        {
+          "title": "Ingénieure logicielle I",
+          "company": "Abacus Insights",
+          "date": "Juin 2025 – oct. 2025",
+          "location": "Sur site",
+          "bullets": [
+            "Développement et maintenance de pipelines ETL de santé avec Databricks, Snowflake, Python, PySpark et SQL.",
+            "Automatisation de l’extraction de données de PDF médicaux américains avec le traitement du langage naturel.",
+            "Suivi et dépannage des pipelines, optimisation de la qualité et des performances et mise en œuvre des besoins métiers."
+          ]
+        },
+        {
+          "title": "Stagiaire en recherche IA/ML",
+          "company": "Danson Solutions",
+          "date": "Nov. 2024 – avr. 2025",
+          "location": "Hybride",
+          "bullets": [
+            "Développement d’un pipeline de traduction PHP vers Java avec Meta Llama et GPT-3.5 Turbo pour automatiser la migration.",
+            "Adaptation de LLM, conception de prompts structurés et évaluation du code généré selon les exigences des tâches.",
+            "Exploration des embeddings et de l’analyse syntaxique pour le refactoring assisté par IA et présentation des résultats à l’équipe."
+          ]
+        }
+      ],
+      "education": [
+        { "title": "Master en Data Science", "company": "TU Dortmund", "date": "Oct. 2026 – présent", "location": "Dortmund, Allemagne" },
+        { "title": "Bachelor en ingénierie informatique", "company": "Pulchowk Engineering Campus", "date": "Mai 2021 – juin 2025", "location": "Katmandou, Népal" },
+        { "title": "Secondaire supérieur (+2 sciences)", "company": "Satyawati Secondary School", "date": "2018 – 2020", "location": "Tanahun, Népal" }
+      ],
+      "skills": [
+        ["Langages", "Python, SQL, Java, Bash/Linux"],
+        ["Agents IA et LLM", "MCP, LangGraph, Ollama, RAG, Qdrant, recherche hybride, reclassement, évaluation"],
+        ["Ingénierie des données et BI", "PySpark, Airflow, Databricks, Snowflake, Kafka, Delta Lake, DuckDB, Azure Data Factory, ADLS Gen2, Synapse SQL, Power BI, Tableau"],
+        ["API et déploiement", "FastAPI, Docker, Kubernetes, CI/CD, Git, Prometheus, OpenTelemetry, AWS S3"],
+        ["ML et traitement vocal", "PyTorch, TensorFlow, Scikit-learn, Transformers, Whisper, NeMo, ESPnet, LoRA, QLoRA"],
+        ["Bases de données", "PostgreSQL, MySQL, Oracle, MongoDB"]
+      ],
+      "training": [
+        ["Stage d’été en vision par ordinateur et deep learning · IGDTUW", "Sélectionnée pour représenter Pulchowk Campus (IOE) dans un stage international en vision par ordinateur, deep learning et recherche collaborative."],
+        ["AI Fellowship · Fuse Machines", "Sélectionnée pour un programme compétitif en intelligence artificielle."]
+      ],
+      "volunteering": [
+        "Participation aux campagnes de don du sang de la Croix-Rouge népalaise et soutien à des événements culturels.",
+        "Animation d’une conférence des Nepal Scouts et participation à la mise en œuvre du programme."
+      ],
+      "languages": ["Népalais (langue maternelle)", "Anglais (C1)", "Allemand (B1, apprentissage en cours)"]
+    }
   }
 }

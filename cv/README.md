@@ -1,14 +1,14 @@
 # Localized CVs
 
-The website's CV downloads are the supplied English and German PDFs in `public/assets/`: `Punam_Adhikari_CV_2026.pdf` and `Punam_Adhikari_2026_Resume_Deutsch.pdf`. The website selects the matching file when the language changes.
-
-`translations.json` and `generate.cjs` are a separate optional CV-generation workflow; their output filenames are not used by the website.
-
-To regenerate with Node.js and Google Chrome installed:
+Edit `translations.json` and run the generator from the project root with Node.js and Google Chrome installed.
 
 ```bash
-npm install --prefix /tmp/portfolio-check @playwright/test
-NODE_PATH=/tmp/portfolio-check/node_modules node cv/generate.cjs
+node cv/generate.cjs
 ```
 
-Set `CHROME_PATH` if Chrome is installed elsewhere. Run the command from the project root. Outputs are `public/assets/Punam_cv_de.pdf` and `public/assets/Punam_cv_fr.pdf`.
+The generator writes the two files used by the portfolio's language selector in `public/assets/`.
+
+- English — `Punam_Adhikari_CV_2026.pdf`
+- German — `Punam_Adhikari_2026_Resume_Deutsch.pdf`
+
+Set `CHROME_PATH` when Chrome is installed outside the default macOS location or is unavailable as `google-chrome` on your PATH. Pass `en` or `de` to regenerate one edition. Pass `fr` to generate the optional French PDF, `Punam_cv_fr.pdf`.

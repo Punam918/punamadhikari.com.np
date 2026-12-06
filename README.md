@@ -4,12 +4,12 @@ A responsive book-style portfolio for Punam Adhikari, with editorial typography,
 
 ## Included
 
-- Ten book spreads: introduction, experience, education, three featured project studies, two project collections, expertise, and contact
-- English, German, and French editions with a remembered language preference
+- Eleven book spreads covering the profile, experience, education, projects, expertise, and contact
+- English and German editions with a remembered language preference
 - Chapter navigation, page selector, keyboard arrows, touch swipes, and browser history
 - Reduced-motion support and accessible page announcements
-- Dedicated CiteMind-AI-RAGOps, DevPilot, and VerityLake pages
-- Downloadable English, German, and French CVs matching the selected language, plus linked credentials
+- Project notes on MCP Newsletter Studio, CiteMind-AI-RAGOps, DevPilot, VerityLake, and LLM120
+- Downloadable English and German CVs matching the selected language, plus linked credentials
 - SEO, Open Graph metadata, JSON-LD, sitemap, robots.txt, favicon, and 404 page
 - Cloudflare Workers static-assets configuration
 - No framework or build step; the small icon set is embedded as inline SVG
@@ -96,13 +96,13 @@ The Worker name is already set to `punamadhikari-com-np`, matching the existing 
 
 Localized content lives in the `editions` object in `public/assets/script.js`.
 
-- Bio, experience, education, projects, and interface translations: edit all three entries (`en`, `de`, `fr`) in `public/assets/script.js`
+- Bio, experience, education, projects, and interface translations: edit the English and German copy in `public/assets/script.js`
 - Metadata and static page structure: edit `public/index.html`
 - Colors and layout: edit the variables at the top of `public/assets/styles.css`
 - Interactions: edit `public/assets/script.js`
-- CV: English and German downloads use `public/assets/Punam_Adhikari_CV_2026.pdf` and `public/assets/Punam_Adhikari_2026_Resume_Deutsch.pdf`, respectively
+- CV content and regeneration are documented in [cv/README.md](cv/README.md).
 - Social links: edit `github`, `linkedin`, and `email` in `public/assets/script.js`
 
 ## Notes
 
-The portfolio uses the existing portrait and the current English CV, with German and French CV translations. Project names, technology names, and official credential names are preserved across translations. Google Fonts provide DM Sans and Libre Caslon Display, with system-font fallbacks. Featured projects without confirmed public repository URLs do not link to invented destinations.
+Project names, technology names, and official credential names are preserved across translations. Google Fonts provide DM Sans and Libre Caslon Display, with system-font fallbacks.
