@@ -8,7 +8,7 @@ A responsive book-style portfolio for Punam Adhikari, with editorial typography,
 - English and German editions with a remembered language preference
 - Chapter navigation, page selector, keyboard arrows, touch swipes, and browser history
 - Reduced-motion support and accessible page announcements
-- Project notes on MCP Newsletter Studio, CiteMind-AI-RAGOps, DevPilot, VerityLake, and LLM120
+- Project notes on Meridian, MCP Newsletter Studio, CiteMind-AI-RAGOps, DevPilot, VerityLake, and LLM120
 - Downloadable English and German CVs matching the selected language, plus linked credentials
 - SEO, Open Graph metadata, JSON-LD, sitemap, robots.txt, favicon, and 404 page
 - Cloudflare Workers static-assets configuration

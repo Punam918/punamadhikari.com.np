@@ -79,7 +79,7 @@ const editions = {
       portrait: "Portrait of Punam Adhikari",
       blog: "Blog",
       blogCollection: "Project notes",
-      blogIntro: "How I built an MCP newsletter workflow, a source-grounded RAG app, an AI debugging tool, and a data platform with quality checks.",
+      blogIntro: "How I built a multi-agent assistant with human approval, an MCP newsletter workflow, a source-grounded RAG app, an AI debugging tool, and a data platform with quality checks.",
       readArticle: "Read article",
       backToBlogs: "All posts",
       closeBlog: "Close blog",
@@ -183,6 +183,33 @@ const editions = {
       ],
     },
     blogs: {
+      meridian: {
+        title: "An assistant that asks before it acts",
+        category: "THE BUILD LOG / MERIDIAN",
+        intro:
+          "How Meridian lets a team of agents read my Gmail and Calendar, while every email and booking waits on a card until I approve it.",
+        note: "December 2026 · 6 min read",
+        heading: "The agent can prepare anything. It can send nothing.",
+        lead:
+          "Meridian is a self-hosted personal assistant. I write a request such as \"reply yes to Jordan and remind me on Friday\", specialist agents look up the people and read my mail and calendar, and the exact email or booking is shown as a card. Nothing leaves my account until I approve it.",
+        sections: [
+          [
+            "One conversation, many specialists",
+            "A router hands each message to a specialist for mail, calendar, tasks, people, knowledge, memory, research, or integrations. Every agent reads the same stored conversation, so follow-ups such as \"send that to Maya too\" keep their context. The tools sit behind separate MCP servers.",
+          ],
+          [
+            "Approval enforced where the action happens",
+            "Sending, booking, moving, and cancelling become cards that show the exact content. A signed approval token is checked inside the tool server, so a misbehaving model cannot skip the card. A code check and a reviewer model compare each draft with the original request and add notes to the card.",
+          ],
+          [
+            "Measured on a laptop model",
+            "Meridian runs on Claude, OpenAI, or fully local on Qwen3 4B with a 4 GB GPU. A harness of 55 agent scenarios and 30 retrieval questions measures each mode. The local model passed 53 of 55 scenarios, with no email sent to a wrong recipient and no unsafe action. I count the run as 52 of 55 after reading every passing answer and finding one wrong pass.",
+          ],
+        ],
+        takeaway:
+          "The takeaway: an agent is easier to trust when approval is enforced in code and its behavior is measured, not assumed.",
+        tags: ["Multi-agent", "MCP", "FastAPI", "React", "Postgres", "Ollama", "OpenTelemetry"],
+      },
       "mcp-newsletter-studio": {
         title: "MCP Newsletter Studio",
         category: "PROJECT NOTE / WORKFLOW AUTOMATION",
@@ -645,7 +672,7 @@ const editions = {
       portrait: "Porträt von Punam Adhikari",
       blog: "Blog",
       blogCollection: "Projektnotizen",
-      blogIntro: "Einblicke in die Entwicklung einer MCP-Newsletter-Automatisierung, einer RAG-Anwendung mit Quellenbelegen, eines KI-Debuggers und einer Datenplattform mit Qualitätsprüfungen.",
+      blogIntro: "Einblicke in die Entwicklung eines Multi-Agenten-Assistenten mit menschlicher Freigabe, einer MCP-Newsletter-Automatisierung, einer RAG-Anwendung mit Quellenbelegen, eines KI-Debuggers und einer Datenplattform mit Qualitätsprüfungen.",
       readArticle: "Artikel lesen",
       backToBlogs: "Alle Beiträge",
       closeBlog: "Blog schließen",
@@ -749,6 +776,33 @@ const editions = {
       ],
     },
     blogs: {
+      meridian: {
+        title: "Ein Assistent, der fragt, bevor er handelt",
+        category: "ENTWICKLUNGSTAGEBUCH / MERIDIAN",
+        intro:
+          "Wie Meridian ein Team von Agenten mein Gmail und meinen Kalender lesen lässt, während jede E-Mail und jede Buchung als Karte auf meine Freigabe wartet.",
+        note: "Dezember 2026 · 6 Min. Lesezeit",
+        heading: "Der Agent kann alles vorbereiten. Er kann nichts senden.",
+        lead:
+          "Meridian ist ein selbst gehosteter persönlicher Assistent. Ich schreibe eine Anfrage wie \"Antworte Jordan mit Ja und erinnere mich am Freitag\", Spezialisten-Agenten suchen die Personen heraus und lesen meine Mails und meinen Kalender, und die exakte E-Mail oder Buchung erscheint als Karte. Nichts verlässt mein Konto, bevor ich es freigebe.",
+        sections: [
+          [
+            "Ein Gespräch, viele Spezialisten",
+            "Ein Router übergibt jede Nachricht an einen Spezialisten für E-Mail, Kalender, Aufgaben, Personen, Wissen, Gedächtnis, Recherche oder Integrationen. Alle Agenten lesen dasselbe gespeicherte Gespräch, sodass Folgeanfragen wie \"schick das auch an Maya\" ihren Kontext behalten. Die Werkzeuge liegen hinter eigenen MCP-Servern.",
+          ],
+          [
+            "Freigabe dort durchsetzen, wo die Aktion stattfindet",
+            "Senden, Buchen, Verschieben und Absagen werden zu Karten mit dem exakten Inhalt. Ein signiertes Freigabe-Token wird im Werkzeug-Server geprüft, sodass ein fehlerhaftes Modell die Karte nicht umgehen kann. Eine Code-Prüfung und ein Reviewer-Modell vergleichen jeden Entwurf mit der ursprünglichen Anfrage und ergänzen Hinweise auf der Karte.",
+          ],
+          [
+            "Auf einem Laptop-Modell gemessen",
+            "Meridian läuft mit Claude, OpenAI oder vollständig lokal mit Qwen3 4B auf einer 4-GB-GPU. Ein Testset aus 55 Agent-Szenarien und 30 Retrieval-Fragen misst jeden Modus. Das lokale Modell bestand 53 von 55 Szenarien, ohne E-Mail an falsche Empfänger und ohne unsichere Aktion. Ich zähle den Lauf als 52 von 55, nachdem ich jede bestandene Antwort gelesen und eine falsche gefunden habe.",
+          ],
+        ],
+        takeaway:
+          "Die Erkenntnis: Einem Agenten kann man leichter vertrauen, wenn die Freigabe im Code erzwungen und sein Verhalten gemessen statt angenommen wird.",
+        tags: ["Multi-Agent", "MCP", "FastAPI", "React", "Postgres", "Ollama", "OpenTelemetry"],
+      },
       "mcp-newsletter-studio": {
         title: "MCP Newsletter Studio",
         category: "PROJEKTNOTIZ / WORKFLOW-AUTOMATISIERUNG",
@@ -1026,6 +1080,25 @@ const stacks = [
   ["Airflow", "DuckDB", "Delta Lake", "Chroma", "Ollama", "FastAPI"],
 ];
 const blogTechnical = {
+  meridian: {
+    href: "https://github.com/Punam918/Meridian",
+    facts: [
+      ["55", "agent scenarios in the eval harness"],
+      ["30", "retrieval questions"],
+      ["4 GB", "GPU memory for the local model"],
+      ["14", "database migrations"],
+    ],
+    architecture: [
+      ["01", "Request", "Chat message in the web app"],
+      ["02", "Router", "Hands the message to a specialist"],
+      ["03", "Specialists", "Mail · calendar · tasks · people · knowledge"],
+      ["04", "MCP tool servers", "Gmail · Calendar · search · documents"],
+      ["05", "Approval card", "Exact content · reviewer notes · signed token"],
+      ["06", "Action", "Sent or booked only after approval"],
+    ],
+    architectureCaption:
+      "The router and specialists prepare the work, but the signed approval token is checked inside the tool servers, so no email is sent and no event is booked without the owner's approval.",
+  },
   "mcp-newsletter-studio": {
     href: newsletterRepository,
     facts: [
@@ -1120,7 +1193,7 @@ const blogTechnical = {
 };
 
 function initStandaloneBlogPage(root) {
-  const slugs = ["mcp-newsletter-studio", "citemind", "devpilot", "veritylake", "llm120"];
+  const slugs = ["meridian", "mcp-newsletter-studio", "citemind", "devpilot", "veritylake", "llm120"];
   const html = (value) =>
     String(value).replace(
       /[&<>"']/g,
