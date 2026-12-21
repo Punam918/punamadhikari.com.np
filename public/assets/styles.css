@@ -2215,6 +2215,95 @@ html {
     transition: none !important;
   }
 }
+/* ---- Responsive refinements ---- */
+@media screen {
+  /* trailing space so the last chapter tab is never clipped by the scroll edge */
+  .chapters::after {
+    content: "";
+    flex: 0 0 28px;
+  }
+}
+
+/* Project pages: top-align and give both pages of a spread the same top padding so titles line up */
+@media screen and (min-width: 701px) {
+  .page:has(> .project-sheet, > .projects-intro) {
+    padding-top: 64px;
+  }
+  .project-sheet,
+  .projects-intro {
+    justify-content: flex-start;
+    padding-top: 0;
+  }
+}
+@media screen and (min-width: 1700px) {
+  .project-summary {
+    font-size: 15.5px;
+  }
+  .project-sheet li {
+    font-size: 14px;
+  }
+  .project-stack {
+    font-size: 12.5px;
+  }
+}
+
+/* Phones: larger tap targets in the header and reader bar */
+@media screen and (max-width: 700px) {
+  .languages button {
+    height: 40px;
+    min-width: 36px;
+  }
+  .blog-link,
+  .cv-link {
+    min-height: 40px;
+    padding-inline: 6px;
+    align-items: center;
+  }
+  .cv-link .cv-short,
+  .blog-link {
+    font-size: 11.5px;
+  }
+  .chapter {
+    padding-block: 13px 14px;
+  }
+  .turn-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+/* Short screens (phones in landscape, small laptop windows): give the book the room */
+@media screen and (max-height: 520px) {
+  .site-header {
+    padding-block: 8px;
+  }
+  .monogram {
+    font-size: 26px;
+    padding-right: 10px;
+  }
+  .brand small,
+  .edition-line {
+    display: none;
+  }
+  .chapter {
+    padding-block: 8px 9px;
+  }
+  .reader-controls {
+    padding-block: 4px;
+    padding-bottom: calc(4px + env(safe-area-inset-bottom, 0px));
+  }
+  .turn-button {
+    min-height: 36px;
+    padding-block: 2px;
+  }
+  body {
+    padding-bottom: calc(54px + env(safe-area-inset-bottom, 0px));
+  }
+  html {
+    scroll-padding-bottom: calc(54px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
 @media print {
   body {
     background: white;
