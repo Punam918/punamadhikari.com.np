@@ -868,10 +868,20 @@ p {
   background: #0b0b0f;
   box-shadow: 0 10px 24px #253f3818;
 }
-.project-shot img {
+.project-shot img,
+.project-shot video {
   display: block;
   width: 100%;
   height: auto;
+  background: #0b0b0f;
+}
+.project-shot figcaption {
+  padding: 8px 12px;
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.4;
 }
 .project-stack {
   margin: 17px 0 13px;

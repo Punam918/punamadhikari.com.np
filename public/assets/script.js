@@ -1470,6 +1470,17 @@ const projectPages = [
       en: "Meridian showing an email card with Send, Edit, and Dismiss buttons that waits for approval",
       de: "Meridian zeigt eine E-Mail-Karte mit Senden, Bearbeiten und Verwerfen, die auf die Freigabe wartet",
     },
+    video: {
+      src: "/assets/project-images/meridian-demo.mp4",
+      width: 1920,
+      height: 1080,
+      en: "Meridian demo video: three requests handled by the agents on a local model, then a tour of the app",
+      de: "Meridian-Demovideo: drei Anfragen, die die Agenten mit einem lokalen Modell bearbeiten, danach eine Tour durch die App",
+      caption: {
+        en: "Demo video · 78 s, no sound · waits for the model are sped up",
+        de: "Demovideo · 78 s, ohne Ton · Wartezeiten des Modells sind beschleunigt",
+      },
+    },
     en: {
       summary: "A self-hosted assistant where specialist agents read Gmail and Calendar and prepare emails and bookings that wait for the owner's approval.",
       points: [
@@ -1667,13 +1678,32 @@ function projectsIntroPage() {
   return `<article class="projects-intro"><h1>${e(t.chapters[3])}</h1><p class="projects-intro-lead">${e(intro)}</p><div class="project-interests">${items}</div></article>`;
 }
 
+// Optional media for any project: add `image` and/or `video` to its projectPages entry.
+// Fields: src, width, height, en/de (alt text); video may add caption: { en, de }.
+// When both exist the video is shown and the image becomes its poster frame.
+function projectMedia(project) {
+  const { image, video } = project;
+  if (!image && !video) return "";
+  let media;
+  let caption = "";
+  if (video) {
+    const poster = image ? ` poster="${e(image.src)}"` : "";
+    media = `<video controls playsinline preload="none"${poster} width="${video.width}" height="${video.height}" aria-label="${e(video[language])}"><source src="${e(video.src)}" type="video/mp4"></video>`;
+    if (video.caption) caption = `<figcaption>${e(video.caption[language])}</figcaption>`;
+  } else {
+    media = `<img src="${e(image.src)}" width="${image.width}" height="${image.height}" alt="${e(image[language])}" loading="lazy" decoding="async">`;
+    if (image.caption) caption = `<figcaption>${e(image.caption[language])}</figcaption>`;
+  }
+  return `<figure class="project-shot">${media}${caption}</figure>`;
+}
+
 function projectPage(project) {
   const { title = project.title, summary, points } = project[language];
   const ui = editions[language].ui;
   const link = project.href.startsWith("/")
     ? `<a class="text-link project-link" href="${e(project.href)}">${e(ui.readArticle)}${icon("arrow-up-right")}</a>`
     : external(project.href, ui.repo, "text-link project-link");
-  return `<article class="project-sheet"><h1>${e(title)}</h1><p class="project-summary">${e(summary)}</p><ul>${points.map((point) => `<li>${e(point)}</li>`).join("")}</ul>${project.image ? `<figure class="project-shot"><img src="${e(project.image.src)}" width="${project.image.width}" height="${project.image.height}" alt="${e(project.image[language])}" loading="lazy" decoding="async"></figure>` : ""}<p class="project-stack">${e(project.stack)}</p>${link}</article>`;
+  return `<article class="project-sheet"><h1>${e(title)}</h1><p class="project-summary">${e(summary)}</p><ul>${points.map((point) => `<li>${e(point)}</li>`).join("")}</ul>${projectMedia(project)}<p class="project-stack">${e(project.stack)}</p>${link}</article>`;
 }
 
 function cvPathForLanguage() {

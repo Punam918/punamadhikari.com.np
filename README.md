@@ -14,6 +14,22 @@ A responsive book-style portfolio for Punam Adhikari, with editorial typography,
 - Cloudflare Workers static-assets configuration
 - No framework or build step; the small icon set is embedded as inline SVG
 
+## Adding a screenshot or video to a project
+
+Every entry in `projectPages` (in `public/assets/script.js`) can show media under its bullet points. Put the file in
+`public/assets/project-images/` (not a folder named `projects`, which `.gitignore` excludes) and add one or both of:
+
+```js
+image: { src: "/assets/project-images/my-project.png", width: 1440, height: 900,
+         en: "Alt text", de: "Alternativtext" },
+video: { src: "/assets/project-images/my-project.mp4", width: 1920, height: 1080,
+         en: "Describes the video", de: "Beschreibt das Video",
+         caption: { en: "Demo · 40 s", de: "Demo · 40 s" } },
+```
+
+With both, the video is shown and the image becomes its poster frame. Keep videos under about 10 MB (H.264 MP4);
+Cloudflare serves static files up to 25 MB.
+
 ## Project structure
 
 ```text
