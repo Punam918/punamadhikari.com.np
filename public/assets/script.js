@@ -118,7 +118,7 @@ const editions = {
       "Contact",
     ],
     about: {
-      role: "AI Engineer",
+      role: "AI / Data Engineer",
       title: "Applied AI and data engineering",
       lead: "I build AI agents, LLM applications, and data pipelines that automate tasks such as document search, code migration, and newsletter production.",
       body: [
@@ -711,7 +711,7 @@ const editions = {
       "Kontakt",
     ],
     about: {
-      role: "KI-Ingenieurin",
+      role: "KI- / Dateningenieurin",
       title: "Angewandte KI und Data Engineering",
       lead: "Ich entwickle KI-Agenten, LLM-Anwendungen und Datenpipelines, die Aufgaben wie Dokumentensuche, Code-Migration und Newsletter-Erstellung automatisieren.",
       body: [
