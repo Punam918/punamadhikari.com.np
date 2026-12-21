@@ -1463,6 +1463,13 @@ const projectPages = [
     title: "Meridian",
     stack: "Python · FastAPI · LangGraph · MCP · React · Postgres · Ollama · OpenTelemetry",
     href: "/blog/?post=meridian",
+    image: {
+      src: "/assets/project-images/meridian-approval-card.png",
+      width: 1440,
+      height: 900,
+      en: "Meridian showing an email card with Send, Edit, and Dismiss buttons that waits for approval",
+      de: "Meridian zeigt eine E-Mail-Karte mit Senden, Bearbeiten und Verwerfen, die auf die Freigabe wartet",
+    },
     en: {
       summary: "A self-hosted assistant where specialist agents read Gmail and Calendar and prepare emails and bookings that wait for the owner's approval.",
       points: [
@@ -1666,7 +1673,7 @@ function projectPage(project) {
   const link = project.href.startsWith("/")
     ? `<a class="text-link project-link" href="${e(project.href)}">${e(ui.readArticle)}${icon("arrow-up-right")}</a>`
     : external(project.href, ui.repo, "text-link project-link");
-  return `<article class="project-sheet"><h1>${e(title)}</h1><p class="project-summary">${e(summary)}</p><ul>${points.map((point) => `<li>${e(point)}</li>`).join("")}</ul><p class="project-stack">${e(project.stack)}</p>${link}</article>`;
+  return `<article class="project-sheet"><h1>${e(title)}</h1><p class="project-summary">${e(summary)}</p><ul>${points.map((point) => `<li>${e(point)}</li>`).join("")}</ul>${project.image ? `<figure class="project-shot"><img src="${e(project.image.src)}" width="${project.image.width}" height="${project.image.height}" alt="${e(project.image[language])}" loading="lazy" decoding="async"></figure>` : ""}<p class="project-stack">${e(project.stack)}</p>${link}</article>`;
 }
 
 function cvPathForLanguage() {
