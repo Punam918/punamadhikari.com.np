@@ -1,5 +1,9 @@
 # Localized CVs
 
+> **The CVs are now written in LaTeX.** The sources are in [`latex/`](latex/README.md) (`cv_en.tex`, `cv_de.tex`),
+> and the PDFs on the portfolio should be built from them. The HTML generator below is the previous method and is
+> kept for reference; it is not updated with Meridian or the new layout.
+
 Edit `translations.json` and run the generator from the project root with Node.js and Google Chrome installed.
 
 ```bash

@@ -1,0 +1,181 @@
+% Punam Adhikari - Lebenslauf (Deutsch)
+% Kompilieren mit pdfLaTeX (Overleaf-Standard) oder Tectonic:  pdflatex cv_de.tex
+% Gleiches Layout wie cv_en.tex.
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[ngerman]{babel}
+\usepackage[a4paper,top=1.45cm,bottom=1.3cm,left=2cm,right=2cm]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{needspace}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{muted}{gray}{0.42}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.5em}
+
+\hypersetup{pdftitle={Punam Adhikari - Lebenslauf}, pdfauthor={Punam Adhikari}, pdfsubject={KI- und Dateningenieurin}}
+
+% Section headings: bold uppercase with a rule underneath
+\renewcommand{\section}[1]{%
+  \needspace{4\baselineskip}\vspace{1.15ex}%
+  {\normalsize\bfseries\MakeUppercase{#1}}\par\nopagebreak\vspace{0.5ex}%
+  \hrule height 0.5pt\vspace{1.1ex}\nopagebreak}
+
+\newcommand{\sep}{{\color{muted}\hspace{0.4em}\ensuremath{\cdot}\hspace{0.4em}}}
+
+% \entry{Titel}{Organisation}{Zeitraum}{Ort}
+\newcommand{\entry}[4]{%
+  \needspace{4\baselineskip}%
+  \noindent\textbf{#1}\sep #2\hfill{\color{muted}#3}\par\nopagebreak
+  {\small\color{muted}#4}\par\nopagebreak\vspace{1pt}}
+
+% \project{Name}{Kurzbeschreibung}{Technologien}{Beschreibung}
+\newcommand{\project}[4]{%
+  \needspace{5\baselineskip}%
+  \noindent\textbf{#1}\sep{\color{muted}#2}\par\nopagebreak
+  {\small\itshape #3}\par\nopagebreak
+  {\small #4}\par\vspace{4.5pt}}
+
+\newenvironment{bullets}{\begin{itemize}[leftmargin=1.15em,label=\textbullet,itemsep=1.5pt,topsep=2pt,parsep=0pt,partopsep=0pt]}{\end{itemize}\vspace{3pt}}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Punam Adhikari}\\[4pt]
+  {\color{muted}KI- / Dateningenieurin \textbar{} LLM-Agenten, RAG und Datenpipelines}\\[5pt]
+  \href{mailto:punama.0918@gmail.com}{punama.0918@gmail.com} \quad Witten, Deutschland\\[1pt]
+  \href{https://punamadhikari.com.np}{punamadhikari.com.np} \quad
+  \href{https://github.com/Punam918}{GitHub: Punam918} \quad
+  \href{https://www.linkedin.com/in/punam-adhikari-a29617231/}{LinkedIn: punam-adhikari-a29617231}
+\end{center}
+\vspace{-2pt}
+
+{\small
+\textbf{KI- und Dateningenieurin} und Masterstudentin im Studiengang Data Science an der TU Dortmund mit Erfahrung in
+\textbf{LLM-Anwendungen, Multi-Agenten-Workflows und Cloud-ETL-Pipelines}. Bei NSDevil entwickelte ich automatisierte
+Aufsatzbewertung und multimodale Suche, bei Abacus Insights ETL für Gesundheitsdaten mit Databricks, PySpark und
+Snowflake. Aktuell: Meridian, ein selbst gehosteter Multi-Agenten-Assistent, der vor jeder nach au\ss{}en wirkenden
+Aktion um Freigabe bittet und an 55 Evaluationsszenarien gemessen wird.\par}
+
+\section{Berufserfahrung}
+
+\entry{KI-Ingenieurin}{NSDevil}{Okt.\ 2025 -- Nov.\ 2026}{Lalitpur, Nepal \sep Vor Ort}
+\begin{bullets}
+  \item Einen \textbf{Microservice-Workflow} entwickelt, der koreanische Aufsätze anhand von Bewertungsrastern mit LLMs auswertet und nachvollziehbares Feedback liefert.
+  \item \textbf{Multimodales RAG} und Transformer-Modelle per CI/CD auf entfernten GPU-Servern bereitgestellt und Indexierung und Caching für die Suche optimiert.
+  \item Whisper-, NeMo- und Conformer-basierte Modelle auf eine \textbf{Wortfehlerrate unter 10\,\%} gebracht und koreanische Sprachsynthese mit ESPnet entwickelt.
+  \item HyperCLOVAX 3B und 14B mit überwachtem Fine-Tuning, DPO, LoRA und QLoRA für akademische Fachgebiete angepasst.
+\end{bullets}
+
+\entry{Softwareentwicklerin I}{Abacus Insights}{Juni 2025 -- Okt.\ 2025}{Vor Ort}
+\begin{bullets}
+  \item \textbf{ETL-Pipelines für Gesundheitsdaten} mit Databricks, Snowflake, Python, PySpark und SQL entwickelt und betreut.
+  \item Daten aus PDFs des US-Gesundheitswesens automatisiert mit \textbf{NLP} extrahiert und den Informationsabruf verbessert.
+  \item Pipelines überwacht, Fehler behoben, Datenqualität und Performance verbessert und fachliche Anforderungen in Datenlösungen umgesetzt.
+\end{bullets}
+
+\entry{KI/ML-Forschungspraktikantin}{Danson Solutions}{Nov.\ 2024 -- Apr.\ 2025}{Hybrid}
+\begin{bullets}
+  \item Eine \textbf{Pipeline für die automatisierte Migration von PHP nach Java} mit Meta Llama und GPT-3.5 Turbo entwickelt.
+  \item LLMs angepasst, strukturierte Prompts erstellt und generierten Code anhand der Aufgabenanforderungen bewertet.
+  \item Embeddings und Syntaxanalyse für KI-gestütztes Refactoring untersucht und Ergebnisse für das Team dokumentiert.
+\end{bullets}
+
+\section{Ausbildung}
+
+\entry{M.Sc.\ Data Science}{TU Dortmund}{Okt.\ 2026 -- heute}{Dortmund, Deutschland}
+\entry{Bachelor Computer Engineering}{Pulchowk Campus, Tribhuvan University}{Mai 2021 -- Juni 2025}{Kathmandu, Nepal}
+\entry{Sekundarstufe II (+2 Naturwissenschaften)}{Satyawati Secondary School}{2018 -- 2020}{Tanahun, Nepal}
+
+\section{Technische Kenntnisse}
+
+\small
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}l X@{}}
+  Programmiersprachen & Python, SQL, Java, Bash/Linux\\[1pt]
+  KI-Agenten \& LLMs & MCP, LangGraph, Ollama, RAG, Qdrant, hybride Suche, Reranking, Modellevaluation\\[1pt]
+  Data Engineering \& BI & PySpark, Airflow, Databricks, Snowflake, Kafka, Delta Lake, DuckDB, Azure Data Factory, ADLS Gen2, Synapse SQL, Power BI, Tableau\\[1pt]
+  APIs \& Deployment & FastAPI, Docker, Kubernetes, CI/CD, Git, Prometheus, OpenTelemetry, AWS S3\\[1pt]
+  ML \& Sprach-KI & PyTorch, TensorFlow, Scikit-learn, Transformers, Whisper, NeMo, ESPnet, LoRA, QLoRA\\[1pt]
+  Datenbanken & PostgreSQL, MySQL, Oracle, MongoDB\\
+\end{tabularx}
+\normalsize
+
+\newpage
+\section{Ausgewählte Projekte}
+
+\project{Meridian}{Multi-Agenten-Assistent mit menschlicher Freigabe}
+  {Python, FastAPI, LangGraph, MCP, React, PostgreSQL, Ollama, OpenTelemetry}
+  {Einen selbst gehosteten Assistenten entwickelt, bei dem Spezialisten-Agenten Gmail und Kalender lesen und E-Mails
+   und Buchungen als Karten vorbereiten. \textbf{Signierte Freigabe-Tokens werden in den MCP-Werkzeug-Servern
+   geprüft}, sodass nichts ohne Freigabe gesendet oder gebucht wird. Jeden Modellmodus an \textbf{55 Agent-Szenarien}
+   und 30 Retrieval-Fragen gemessen (52 von 55 bestanden mit einem lokalen Qwen3-4B-Modell).}
+
+\project{MCP Newsletter Studio}{Agentengestützter Recherche- und Prüfungs-Workflow}
+  {Python, FastAPI, MCP, Ollama, SQLite, Docker}
+  {Einen wöchentlichen Newsletter-Workflow mit \textbf{neun MCP-Integrationen} für redaktionellen Kontext und
+   öffentliche Quellen entwickelt. Belege vereinheitlicht und dedupliziert, Entwürfe mit lokalen oder gehosteten
+   LLMs erstellt und HTML- und EML-Exporte zur Freigabe validiert.}
+
+\project{CiteMind-AI-RAGOps}{Hybride Suche mit Quellenbelegen}
+  {Python, LangGraph, Qdrant, FastAPI, React, Docker, Kubernetes, Prometheus}
+  {Einen Dokumentenassistenten mit \textbf{hybrider Suche}, Cross-Encoder-Reranking und gestreamten Antworten mit
+   Quellenbelegen entwickelt. Evaluation mit DeepEval, Kubernetes-Konfiguration und Prometheus-Monitoring ergänzt.}
+
+\project{DevPilot}{KI-Debugging mit menschlicher Freigabe}
+  {Python, MCP, Qwen, FastAPI, pytest, Docker, OpenTelemetry}
+  {Ein KI-Debugging-Tool entwickelt, das fehlgeschlagene Python-Tests mit MCP-Werkzeugen untersucht und Änderungen
+   zur \textbf{Freigabe} vorschlägt. pytest-Ergebnisse vor und nach Änderungen in isolierten Arbeitskopien
+   verglichen und Patches, Traces und Prüfergebnisse exportiert.}
+
+\project{VerityLake}{Geprüfte Data-to-RAG-Releases}
+  {Airflow, DuckDB, Delta Lake, MinIO, Chroma, Ollama, FastAPI}
+  {Datenaufnahme, \textbf{Bronze-/Silver-/Gold-Transformationen} und Embeddings mit Airflow orchestriert.
+   Datenqualitäts- und Vektorprüfungen vor der Veröffentlichung, Rollbacks auf validierte Releases und Antworten
+   mit geprüften Quellenbelegen über FastAPI umgesetzt.}
+
+\project{AdventureWorks Data Engineering}{Azure-ETL und Power-BI-Berichte}
+  {Azure Data Factory, ADLS Gen2, Databricks, PySpark, Synapse SQL, Power BI}
+  {Eine \textbf{parametrisierte Azure-Data-Factory-Pipeline} für CSV-Dateien in ADLS Gen2 entwickelt. Daten mit
+   PySpark in Databricks transformiert, Berichtstabellen in Serverless Synapse SQL modelliert und sechs
+   aufbereitete Datensätze an Power BI angebunden.}
+
+\project{LinguaVoice}{Mehrsprachige Spracherkennung und Sprachsynthese}
+  {Whisper, XTTS-v2, MMS, Docker}
+  {Eine \textbf{Plattform für Spracherkennung und Sprachsynthese in fünf Sprachen} entwickelt, mit Browser-Aufnahme,
+   Stimmsteuerung, Trainingspipelines und Evaluation der Wort- und Zeichenfehlerraten.}
+
+\section{Stipendien und Weiterbildungen}
+
+\textbf{KI-Fellowship}\sep Fuse Machines\par
+{\small Für ein kompetitives Fellowship in künstlicher Intelligenz ausgewählt.}\par\vspace{3pt}
+\textbf{Sommerpraktikum in Computer Vision \& Deep Learning}\sep IGDTUW\par
+{\small Als Vertreterin des Pulchowk Campus (IOE) für ein internationales Praktikum in Computer Vision und Deep Learning ausgewählt.}\par
+
+\section{Zertifikate}
+
+{\small
+\textbf{Hugging Face Agents Course}\sep Hugging Face\par\vspace{1.5pt}
+\textbf{Model Context Protocol: Advanced Topics}\sep Anthropic\par\vspace{1.5pt}
+\textbf{IBM Data Engineering Specialization}\sep IBM\par\vspace{1.5pt}
+\textbf{AWS Academy Data Engineering}\sep AWS Academy\par\vspace{1.5pt}
+\textbf{Machine Learning Specialization}\sep Andrew Ng / Coursera\par\vspace{1.5pt}
+\textbf{SQL (Fortgeschritten)}\sep HackerRank\par\vspace{1.5pt}}
+
+\section{Ehrenamt}
+
+\textbf{Nepal Red Cross}\sep {\small Bei Blutspendeaktionen mitgewirkt und kulturelle Veranstaltungen unterstützt.}\par\vspace{2pt}
+\textbf{Nepal Scouts}\sep {\small Eine Konferenz moderiert und an der Durchführung des Programms mitgewirkt.}\par
+
+\section{Sprachen}
+
+\textbf{Nepali:} Muttersprache \quad \textbf{Englisch:} C1 \quad \textbf{Deutsch:} B1 (laufender Spracherwerb)
+
+\end{document}
