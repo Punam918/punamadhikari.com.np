@@ -4,7 +4,7 @@ A responsive book-style portfolio for Punam Adhikari, with editorial typography,
 
 ## Included
 
-- Eleven book spreads covering the profile, experience, education, projects, expertise, and contact
+- Twelve book spreads covering the profile, experience, education, projects, expertise, and contact
 - English and German editions with a remembered language preference
 - Chapter navigation, page selector, keyboard arrows, touch swipes, and browser history
 - Reduced-motion support and accessible page announcements

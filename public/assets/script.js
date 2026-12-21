@@ -110,10 +110,11 @@ const editions = {
       "Abacus Insights",
       "Danson Solutions",
       "Education",
-      "MCP Newsletter Studio",
-      "RAG & AI Agents",
-      "Applied AI & Data Platforms",
-      "Azure Data Pipelines & Power BI",
+      "Meridian",
+      "AI Agents & RAG",
+      "AI Tools & Computer Vision",
+      "Data Platforms & Pipelines",
+      "Analytics & Language Models",
       "Expertise",
       "Contact",
     ],
@@ -703,10 +704,11 @@ const editions = {
       "Abacus Insights",
       "Danson Solutions",
       "Ausbildung",
-      "MCP Newsletter Studio",
-      "RAG & KI-Agenten",
-      "Angewandte KI & Datenplattformen",
-      "Azure-Datenpipelines & Power BI",
+      "Meridian",
+      "KI-Agenten & RAG",
+      "KI-Werkzeuge & Computer Vision",
+      "Datenplattformen & Pipelines",
+      "Analytik & Sprachmodelle",
       "Fachkenntnisse",
       "Kontakt",
     ],
@@ -1056,6 +1058,7 @@ const routes = [
   "abacus-insights",
   "danson-solutions",
   "education",
+  "meridian",
   "ai-ml-llm-rag-1",
   "ai-ml-llm-rag-2",
   "data-engineering-projects",
@@ -1063,7 +1066,7 @@ const routes = [
   "expertise",
   "contact",
 ];
-const chapterStarts = [0, 1, 4, 5, 9, 10];
+const chapterStarts = [0, 1, 4, 5, 10, 11];
 const stacks = [
   [
     "React",
@@ -1451,6 +1454,27 @@ const experienceProfilesDe = [
 
 const projectPages = [
   {
+    title: "Meridian",
+    stack: "Python · FastAPI · LangGraph · MCP · React · Postgres · Ollama · OpenTelemetry",
+    href: "/blog/?post=meridian",
+    en: {
+      summary: "A self-hosted assistant where specialist agents read Gmail and Calendar and prepare emails and bookings that wait for the owner's approval.",
+      points: [
+        "Built a router and specialist agents for mail, calendar, tasks, people, documents, memory, and research that share one stored conversation, with tools behind MCP servers.",
+        "Enforced approval inside the tool servers with signed tokens, so every email and booking appears as an editable card and nothing is sent or booked until it is approved.",
+        "Runs on Claude, OpenAI, or fully local on Qwen3 4B, and measures each mode with 55 agent scenarios and 30 retrieval questions, with OpenTelemetry traces.",
+      ],
+    },
+    de: {
+      summary: "Ein selbst gehosteter Assistent, bei dem Spezialisten-Agenten Gmail und Kalender lesen und E-Mails und Buchungen vorbereiten, die auf die Freigabe des Besitzers warten.",
+      points: [
+        "Einen Router und Spezialisten-Agenten für E-Mail, Kalender, Aufgaben, Personen, Dokumente, Gedächtnis und Recherche entwickelt, die ein gemeinsames gespeichertes Gespräch nutzen, mit Werkzeugen hinter MCP-Servern.",
+        "Die Freigabe mit signierten Tokens in den Werkzeug-Servern durchgesetzt, sodass jede E-Mail und Buchung als bearbeitbare Karte erscheint und nichts ohne Freigabe gesendet oder gebucht wird.",
+        "Läuft mit Claude, OpenAI oder vollständig lokal mit Qwen3 4B und misst jeden Modus mit 55 Agent-Szenarien und 30 Retrieval-Fragen sowie OpenTelemetry-Traces.",
+      ],
+    },
+  },
+  {
     title: "MCP Newsletter Studio",
     stack: "Python · FastAPI · Model Context Protocol · Ollama · SQLite · Docker",
     href: newsletterRepository,
@@ -1598,6 +1622,27 @@ const projectPages = [
       ],
     },
   },
+  {
+    title: "LLM120",
+    stack: "PyTorch · Transformers · BPE tokenizer · SFT · DPO · RLOO",
+    href: "/blog/?post=llm120",
+    en: {
+      summary: "A single-GPU language-model training system that builds a tokenizer and a decoder-only Transformer from random weights, then aligns it into a small assistant.",
+      points: [
+        "Trained a 32K byte-level BPE tokenizer and built a 125,077,824-parameter decoder-only Transformer with grouped-query attention, sized to fit an 8 GB laptop GPU.",
+        "Planned pretraining on a 10B-token SmolLM2 sample with BF16 compute, gradient accumulation, activation checkpointing, and resumable checkpoints.",
+        "Added SFT, DPO with a separate reward model, and KL-constrained RLOO stages, plus a local chat command.",
+      ],
+    },
+    de: {
+      summary: "Ein Trainingssystem für Sprachmodelle auf einer einzelnen GPU, das Tokenizer und Decoder-Transformer aus zufälligen Gewichten aufbaut und zu einem kleinen Assistenten ausrichtet.",
+      points: [
+        "Einen 32K-Byte-Level-BPE-Tokenizer trainiert und einen Decoder-Transformer mit 125.077.824 Parametern und Grouped-Query-Attention aufgebaut, dimensioniert für eine 8-GB-Laptop-GPU.",
+        "Das Pretraining auf einem 10B-Token-Sample von SmolLM2 mit BF16-Berechnung, Gradientenakkumulation, Activation Checkpointing und fortsetzbaren Checkpoints geplant.",
+        "SFT, DPO mit separatem Reward-Modell und KL-beschränktes RLOO ergänzt sowie einen lokalen Chat-Befehl.",
+      ],
+    },
+  },
 ];
 
 function projectsIntroPage() {
@@ -1681,13 +1726,13 @@ function content(index = current) {
     const educationPeriod = language === "de" ? "Okt. 2026 – heute" : "Oct. 2026 – Present";
     left = `<div class="running-head"><span>${educationLabel}</span></div><div class="education-intro"><h1>${e(a.degree)}</h1><strong>${e(a.school)}</strong><span>${e(a.location)}</span><time>${educationPeriod}</time></div>`;
     right = `<div class="credentials-panel"><h2>${credentialHeading}</h2><p class="credential-intro">${credentialCopy}</p><div class="credential-list">${credentials.map((c, i) => `<a class="credential" href="https://drive.google.com/file/d/${c[1]}/view" target="_blank" rel="noopener"><span><strong>${e(c[0])}</strong><small>${e(a.credentialNotes[i])}</small></span>${icon("arrow-up-right")}</a>`).join("")}</div></div>`;
-  } else if (index >= 5 && index <= 8) {
+  } else if (index >= 5 && index <= 9) {
     const leftPosition = (index - 5) * 2;
     left = leftPosition === 0
       ? projectsIntroPage()
       : projectPage(projectPages[leftPosition - 1]);
     right = projectPage(projectPages[leftPosition]);
-  } else if (index === 9) {
+  } else if (index === 10) {
     const a = t.skills;
     const expertiseLabel = language === "de" ? "Fachkenntnisse" : "Expertise";
     const expertiseTitle = language === "de" ? "Technische<br>Expertise" : "Technical<br>Expertise";
