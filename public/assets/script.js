@@ -175,6 +175,8 @@ const editions = {
       school: "TU Dortmund University",
       location: "Dortmund, Germany",
       credentialNotes: [
+        "Anthropic · Jun 2026",
+        "Hugging Face · May 2026",
         "Selected fellow",
         "International summer internship",
         "Andrew Ng · Coursera",
@@ -769,6 +771,8 @@ const editions = {
       school: "TU Dortmund University",
       location: "Dortmund, Deutschland",
       credentialNotes: [
+        "Anthropic · Juni 2026",
+        "Hugging Face · Mai 2026",
         "Ausgewählte Stipendiatin",
         "Internationales Sommerpraktikum",
         "Andrew Ng · Coursera",
@@ -1354,6 +1358,8 @@ const repositories = [
   "BrainCognize",
 ];
 const credentials = [
+  ["Model Context Protocol: Advanced Topics", "https://verify.skilljar.com/c/gupg39wu6rek"],
+  ["Hugging Face Agents Course", "/assets/certificates/hugging-face-agents-course.png"],
   ["Fuse Machines AI Fellowship", "1N9-9OheNY0HCj1IGxl4aSNICi3cegph4"],
   [
     "IGDTUW Computer Vision & Deep Learning",
@@ -1725,7 +1731,7 @@ function content(index = current) {
       : "Fellowships and professional certifications across artificial intelligence, computer vision, data engineering, and SQL.";
     const educationPeriod = language === "de" ? "Okt. 2026 – heute" : "Oct. 2026 – Present";
     left = `<div class="running-head"><span>${educationLabel}</span></div><div class="education-intro"><h1>${e(a.degree)}</h1><strong>${e(a.school)}</strong><span>${e(a.location)}</span><time>${educationPeriod}</time></div>`;
-    right = `<div class="credentials-panel"><h2>${credentialHeading}</h2><p class="credential-intro">${credentialCopy}</p><div class="credential-list">${credentials.map((c, i) => `<a class="credential" href="https://drive.google.com/file/d/${c[1]}/view" target="_blank" rel="noopener"><span><strong>${e(c[0])}</strong><small>${e(a.credentialNotes[i])}</small></span>${icon("arrow-up-right")}</a>`).join("")}</div></div>`;
+    right = `<div class="credentials-panel"><h2>${credentialHeading}</h2><p class="credential-intro">${credentialCopy}</p><div class="credential-list">${credentials.map((c, i) => `<a class="credential" href="${/^(https?:)?\//.test(c[1]) ? e(c[1]) : `https://drive.google.com/file/d/${c[1]}/view`}" target="_blank" rel="noopener"><span><strong>${e(c[0])}</strong><small>${e(a.credentialNotes[i])}</small></span>${icon("arrow-up-right")}</a>`).join("")}</div></div>`;
   } else if (index >= 5 && index <= 9) {
     const leftPosition = (index - 5) * 2;
     left = leftPosition === 0
